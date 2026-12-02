@@ -10,6 +10,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus.doctemplate import LayoutError
 from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -187,7 +188,10 @@ def build_fit(l, out):
     """Подбирает масштаб шрифта для размещения на 1 странице."""
     scale = 1.0
     while True:
-        pages = build(l, out, scale)
+        try:
+            pages = build(l, out, scale)
+        except LayoutError:
+            pages = 2  # блок не помещается на страницу целиком — уменьшаем масштаб
         if pages == 1 or scale <= 0.80:
             break
         scale = round(scale - 0.02, 2)
