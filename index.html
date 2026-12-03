@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vitaly Vasilchenko · L2 Support &amp; Operations</title>
-<meta name="description" content="L2 Support &amp; Operations. Linux, Docker, Bash. Moving into AI Ops and Infrastructure. Remote.">
-<meta property="og:title" content="Vitaly Vasilchenko · L2 Support &amp; Operations">
-<meta property="og:description" content="L2 Support &amp; Operations. Linux, Docker, Bash. Moving into AI Ops and Infrastructure. Remote.">
+<meta name="description" content="L2 Support & Operations. Fintech/crypto, Linux, Docker, PostgreSQL. Moving into AI Ops and Infrastructure. Remote.">
+<meta property="og:title" content="Vitaly Vasilchenko · L2 Support & Operations">
+<meta property="og:description" content="L2 Support & Operations. Fintech/crypto, Linux, Docker, PostgreSQL. Moving into AI Ops and Infrastructure. Remote.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danarieel.github.io/">
 <link rel="canonical" href="https://danarieel.github.io/">
@@ -23,36 +23,24 @@
     --line: color-mix(in srgb, var(--fg) 16%, var(--bg));
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font: 15px/1.65 'IBM Plex Sans', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--fg);
-  }
+  body { font: 15px/1.65 'IBM Plex Sans', system-ui, sans-serif; background: var(--bg); color: var(--fg); }
   a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
   a:hover { color: var(--ac); text-decoration-color: var(--ac); }
   :focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
   .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 48px; }
-
   .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; font-size: 13px; }
   .status::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--ac); margin-right: 10px; }
-  .lang button {
-    font: inherit; background: none; border: 0; color: var(--dim);
-    cursor: pointer; padding: 2px 6px; letter-spacing: .06em;
-  }
+  .lang button { font: inherit; background: none; border: 0; color: var(--dim); cursor: pointer; padding: 2px 6px; letter-spacing: .06em; }
   .lang button[aria-pressed="true"] { color: var(--ac); text-decoration: underline; text-underline-offset: 5px; }
   .lang button:hover { color: var(--fg); }
-
   header.hero { padding: 40px 0 48px; }
   h1 { font-size: clamp(34px, 6vw, 54px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
   .role { margin-top: 14px; font-size: 17px; color: var(--dim); }
   .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; }
-
   section { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 32px 0; border-top: 1px solid var(--line); }
   h2 { font: 500 12px/1.6 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ac); padding-top: 3px; }
-
   .profile { max-width: 66ch; white-space: pre-line; }
-
   .job + .job { margin-top: 32px; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; }
   h3 { font-size: 16px; font-weight: 600; }
@@ -62,22 +50,53 @@
   .job li { position: relative; padding-left: 18px; margin-top: 5px; max-width: 70ch; }
   .job li::before { content: '–'; position: absolute; left: 0; color: var(--dim); }
 
+  /* --- Projects: accordion + blur --- */
+  .projects-grid { display: grid; gap: 14px; }
+  .project-card {
+    border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; cursor: pointer;
+    transition: filter .35s ease, opacity .35s ease, transform .35s ease, border-color .25s ease, background .25s ease;
+    will-change: filter, opacity, transform; position: relative;
+  }
+  .project-card:hover { border-color: color-mix(in srgb, var(--ac) 55%, var(--line)); }
+  .project-card.blurred { filter: blur(3px); opacity: .35; transform: scale(.97); pointer-events: none; }
+  .project-card.expanded { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 4%, transparent); cursor: default; }
+  .project-card .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+  .project-card .project-head .date { font-size: 11.5px; }
+  .project-card .co { margin: 4px 0 0; }
+  
+  .project-card .details {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows .4s ease, opacity .3s ease, margin .3s ease;
+    opacity: 0; margin-top: 0;
+  }
+  .project-card.expanded .details { grid-template-rows: 1fr; opacity: 1; margin-top: 14px; }
+  .project-card .details > div { overflow: hidden; min-height: 0; }
+  .project-card .details ul { list-style: none; }
+  .project-card .details li { position: relative; padding-left: 18px; margin-top: 5px; max-width: 70ch; }
+  .project-card .details li::before { content: '–'; position: absolute; left: 0; color: var(--dim); }
+
+  /* Стили для картинок внутри карточек */
+  .project-visual { display: none; } /* временно, пока нет картинок */
+  .project-visual { margin-top: 16px; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .project-visual img { width: 100%; display: block; opacity: 0.9; }
+
   .kv { display: grid; grid-template-columns: 150px 1fr auto; gap: 4px 16px; padding: 9px 0; border-top: 1px solid var(--line); }
   .kv:first-child { border-top: 0; padding-top: 0; }
   .kv .k { font-size: 13px; color: var(--dim); }
   .kv .p { font-size: 13px; color: var(--dim); text-align: right; }
   .skills .kv { grid-template-columns: 150px 1fr; }
-
   footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); }
-
   @media (max-width: 700px) {
     section { grid-template-columns: 1fr; gap: 14px; }
     .kv, .skills .kv { grid-template-columns: 1fr; }
     .kv .p { text-align: left; }
+    .project-card.blurred { filter: none; opacity: .55; transform: none; pointer-events: auto; }
   }
   @media print {
     :root { --bg: #fff; --fg: #000; --ac: #000; }
     .top .lang { display: none; }
+    .project-card .details { display: block !important; opacity: 1 !important; margin-top: 14px !important; }
+    .project-card.blurred { filter: none !important; opacity: 1 !important; transform: none !important; }
   }
 </style>
 </head>
@@ -105,11 +124,155 @@
 
   <section>
     <h2 data-ru="О себе">Profile</h2>
-    <p class="profile" data-ru="Специалист L2-поддержки с опытом в fintech/web3 и SOC. Коммерческий опыт — около 1 года 8 месяцев (SOC — 6 мес., поддержка L1→L2 — 14 мес.). Разбирал сложные инциденты — зависшие транзакции, ошибки API, рефанды — по логам, метрикам и данным в PostgreSQL; работал с партнёрами (B2B).
+    <p class="profile" data-ru="Специалист L2-поддержки с опытом в fintech/web3 и SOC. Коммерческий опыт — около 1 года 8 месяцев (SOC — 6 мес., поддержка L1→L2 — 14 мес.).
 
-С апреля 2026 — личные проекты: инструменты на Python, стек PostgreSQL + Grafana в Docker Compose, автоматизация на n8n и локальных LLM (Ollama). Английский — B1; письменные тексты и документацию на английском готовил с помощью LLM-ассистентов. Ищу удалённую роль в L2-поддержке, технической эксплуатации или инфраструктуре с ростом в автоматизацию и AI Ops. Открыт к предложениям на российском и зарубежном рынках.">L2 support engineer with fintech/web3 and SOC background. About 1 year 8 months of commercial experience (SOC — 6 months, support L1→L2 — 14 months). Resolved complex incidents — stuck transactions, API errors, refunds — using logs, metrics and PostgreSQL; worked with B2B partners.
+Разбираю инциденты от симптома до первопричины по логам, метрикам, SQL и API. Повторяющуюся рутину превращаю в правила и автоматизацию: предложенные мной правила стали стандартом команды.
 
-Since April 2026 — personal projects: Python tools, a PostgreSQL + Grafana stack in Docker Compose, automation with n8n and local LLMs (Ollama). English level is B1; written messages and documentation in English were prepared with LLM assistants. Looking for a remote role in L2 support, tech operations or infrastructure, with growth into automation and AI Ops. Open to opportunities in both Russian and international markets.</p>
+LLM-ассистентов использую для кода, документации и английских текстов. Английский B1; на прошлом месте вся переписка с пользователями и партнёрами шла на английском (с LLM в сложных текстах).
+
+С апреля 2026 — личные проекты: Python-инструменты, стек PostgreSQL + Grafana в Docker Compose, автоматизация на n8n и локальных LLM (Ollama). Подробнее — github.com/danarieel.
+
+Ищу удалённую роль: L2-поддержка, инфраструктура, автоматизация (в том числе на базе ИИ). Без on-call, готов к ночным сменам.">L2 support engineer with fintech/web3 and SOC background. About 1 year 8 months of commercial experience (SOC — 6 months, support L1→L2 — 14 months).
+
+Resolve incidents from symptom to root cause using logs, metrics, SQL and API. Turn recurring routine into rules and automation: rules I proposed became the team standard.
+
+Use LLM assistants for code, documentation and English texts. English B1; at my previous role all communication with users and partners was in English (with LLM on complex texts).
+
+Since April 2026 — personal projects: Python tools, a PostgreSQL + Grafana stack in Docker Compose, automation with n8n and local LLMs (Ollama). Details: github.com/danarieel.
+
+Looking for a remote role: L2 support, infrastructure, automation (including AI-based). No on-call, night shifts OK.</p>
+  </section>
+
+  <section>
+    <h2 data-ru="Проекты">Projects</h2>
+    <div class="projects-grid">
+
+      <!-- Orkestra -->
+      <article class="project-card" data-project="orkestra">
+        <div class="project-head">
+          <h3><a href="https://github.com/danarieel/orkestra" target="_blank" rel="noopener">orkestra</a></h3>
+          <span class="date mono" data-ru="n8n · Ollama · PostgreSQL · Grafana">n8n · Ollama · PostgreSQL · Grafana</span>
+        </div>
+        <p class="co" data-ru="Мультиагентный пайплайн на локальных LLM: Диспетчер, Аналитик и Ревьюер.">Multi-agent pipeline on local LLMs: Dispatcher, Analyst and Reviewer.</p>
+        <div class="details">
+          <div>
+            <ul>
+              <li data-ru="Диспетчер классифицирует сырую мысль, Аналитик разбирает её на план, Ревьюер проверяет результат (approved / revise / reject)">Dispatcher classifies raw thought, Analyst breaks it into a plan, Reviewer checks the result (approved / revise / reject)</li>
+              <li data-ru="n8n управляет процессом, Ollama запускает модель локально, PostgreSQL хранит историю каждого запуска и попытки агентов">n8n manages the process, Ollama runs the model locally, PostgreSQL stores the history of each run and agent attempts</li>
+              <li data-ru="Grafana собирает дашборд для мониторинга статусов и метрик">Grafana builds a dashboard for monitoring statuses and metrics</li>
+              <li data-ru="Стек: Shell, n8n, Ollama, PostgreSQL, Grafana">Stack: Shell, n8n, Ollama, PostgreSQL, Grafana</li>
+            </ul>
+            <!-- Скриншот: dashboard Grafana или workflow n8n -->
+            <div class="project-visual"><img src="images/orkestra.png" alt="Orkestra workflow / Grafana dashboard" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- infra-lab -->
+      <article class="project-card" data-project="infra-lab">
+        <div class="project-head">
+          <h3><a href="https://github.com/danarieel/infra-lab" target="_blank" rel="noopener">infra-lab</a></h3>
+          <span class="date mono" data-ru="Docker · Prometheus · Grafana · Nginx">Docker · Prometheus · Grafana · Nginx</span>
+        </div>
+        <p class="co" data-ru="Учебный стенд по Observability и управлению логами в едином Docker Compose.">Educational infrastructure lab for Observability and log management in a single Docker Compose stack.</p>
+        <div class="details">
+          <div>
+            <ul>
+              <li data-ru="Observability: Prometheus + Alertmanager + Grafana + node_exporter + postgres_exporter + PostgreSQL с точкой входа через Nginx">Observability: Prometheus + Alertmanager + Grafana + node_exporter + postgres_exporter + PostgreSQL with Nginx entry point</li>
+              <li data-ru="bash-report: Bash/awk анализатор access.log nginx (статусы, топ URL/IP), запускаемый вручную или через cron">bash-report: Bash/awk analyzer of nginx access.log (statuses, top URL/IP), run manually or via cron</li>
+              <li data-ru="Модульный монорепозиторий: каждый компонент в своей папке и со своим README, но вместе — единый учебный стенд">Modular monorepo: each component in its own folder with its own README, but together — a single learning stand</li>
+              <li data-ru="Стек: HTML, Docker Compose, Prometheus, Grafana, Nginx, Bash">Stack: HTML, Docker Compose, Prometheus, Grafana, Nginx, Bash</li>
+            </ul>
+            <!-- Скриншот: Grafana dashboard -->
+            <div class="project-visual"><img src="images/infra-lab.png" alt="infra-lab Grafana dashboard" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- hh-rtf2pdf -->
+      <article class="project-card" data-project="hh-rtf2pdf">
+        <div class="project-head">
+          <h3><a href="https://github.com/danarieel/hh-rtf2pdf" target="_blank" rel="noopener">hh-rtf2pdf</a></h3>
+          <span class="date mono" data-ru="Python · aiogram · ReportLab">Python · aiogram · ReportLab</span>
+        </div>
+        <p class="co" data-ru="Telegram-бот: конвертирует стандартные RTF-выгрузки hh.ru в стильные тёмные PDF.">Telegram bot: converts hh.ru RTF exports into stylish dark-themed PDFs.</p>
+        <div class="details">
+          <div>
+            <ul>
+              <li data-ru="Принимает .rtf-файл с hh.ru, парсит его (контакты, опыт, навыки, образование) и генерирует PDF с кастомной вёрсткой">Accepts .rtf file from hh.ru, parses it (contacts, experience, skills, education) and generates a custom layout PDF</li>
+              <li data-ru="Двухколоночная сетка, тёмная тема, сохранение структуры резюме">Two-column grid, dark theme, preservation of resume structure</li>
+              <li data-ru="Стек: Python, aiogram, ReportLab">Stack: Python, aiogram, ReportLab</li>
+            </ul>
+            <!-- Скриншот: бот в телеге или итоговый PDF -->
+            <div class="project-visual"><img src="images/hh-rtf2pdf.png" alt="hh-rtf2pdf bot UI" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- lorequest -->
+      <article class="project-card" data-project="lorequest">
+        <div class="project-head">
+          <h3><a href="https://github.com/danarieel/lorequest" target="_blank" rel="noopener">lorequest</a></h3>
+          <span class="date mono" data-ru="Python · aiogram · LLM (API/Ollama)">Python · aiogram · LLM (API/Ollama)</span>
+        </div>
+        <p class="co" data-ru="Текстовый квест в Telegram: сюжет и логика в YAML, LLM генерирует комментарии рассказчика.">Telegram text-quest: plot and logic in YAML, LLM generates narrator commentary.</p>
+        <div class="details">
+          <div>
+            <ul>
+              <li data-ru="Сюжет написан заранее и хранится в YAML-паках (packs/), логика игры — в Python (src/)">Plot is pre-written and stored in YAML packs (packs/), game logic in Python (src/)</li>
+              <li data-ru="Модель (OpenAI-совместимый API или локальный клиент) пишет комментарии рассказчика, «мостики» и финальный вердикт">Model (OpenAI-compatible API or local client) writes narrator comments, “bridges” and the final verdict</li>
+              <li data-ru="Ответы модели проходят очистку и валидацию, чтобы небольшая локальная модель не уводила историю в сторону">Model responses are cleaned and validated so that a small local model doesn't derail the story</li>
+              <li data-ru="В работе: релиз с автогенерацией сюжетов по персональным выборам игрока">In progress: release with auto-generated plots based on player's personal choices</li>
+              <li data-ru="Стек: Python, aiogram, YAML, LLM API / Ollama">Stack: Python, aiogram, YAML, LLM API / Ollama</li>
+            </ul>
+            <!-- Скриншот: диалог с ботом -->
+            <div class="project-visual"><img src="images/lorequest.png" alt="lorequest Telegram UI" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- chat2ctx -->
+      <article class="project-card" data-project="chat2ctx">
+        <div class="project-head">
+          <h3><a href="https://github.com/danarieel/chat2ctx" target="_blank" rel="noopener">chat2ctx</a></h3>
+          <span class="date mono" data-ru="Python · CLI · LLM">Python · CLI · LLM</span>
+        </div>
+        <p class="co" data-ru="Локальный CLI: конвертирует выгрузки ChatGPT, Claude и Grok в Markdown и проверяет на утечку данных.">Local CLI: converts ChatGPT, Claude and Grok exports to Markdown and scans for data leaks.</p>
+        <div class="details">
+          <div>
+            <ul>
+              <li data-ru="Парсинг JSON-выгрузок из ChatGPT, Claude и Grok в чистый Markdown для дальнейшего анализа">Parse JSON exports from ChatGPT, Claude and Grok into clean Markdown for further analysis</li>
+              <li data-ru="Поиск и маскировка чувствительных данных (PII, ключи) перед тем, как делиться контекстом">Search and mask sensitive data (PII, keys) before sharing context</li>
+              <li data-ru="Сделан с помощью Claude, проверен тестами на синтетических данных">Made with Claude, tested on synthetic data</li>
+              <li data-ru="Стек: Python (только stdlib)">Stack: Python (stdlib only)</li>
+            </ul>
+            <!-- Скриншот: вывод в терминале -->
+            <div class="project-visual"><img src="images/chat2ctx.png" alt="chat2ctx CLI output" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+      
+      <!-- danarieel.github.io -->
+      <article class="project-card" data-project="site">
+        <div class="project-head">
+          <h3><a href="https://github.com/danarieel/danarieel.github.io" target="_blank" rel="noopener">danarieel.github.io</a></h3>
+          <span class="date mono" data-ru="HTML · CSS · JS · Python">HTML · CSS · JS · Python</span>
+        </div>
+        <p class="co" data-ru="Сайт-портфолио с тёмной темой, переключением RU/EN и генерацией PDF-резюме.">Personal portfolio site with dark theme, RU/EN toggle and generated PDF resumes.</p>
+        <div class="details">
+          <div>
+            <ul>
+              <li data-ru="Адаптивный дизайн, двуязычность (EN/RU), аккордеон для проектов">Responsive design, bilingual (EN/RU), accordion for projects</li>
+              <li data-ru="Генератор PDF на Python (ReportLab) парсит HTML-структуру и собирает резюме для скачивания">PDF generator in Python (ReportLab) parses the HTML structure and assembles the resume for download</li>
+              <li data-ru="Стек: HTML, CSS, JavaScript, Python (ReportLab)">Stack: HTML, CSS, JavaScript, Python (ReportLab)</li>
+            </ul>
+            <!-- Скриншот: сайт -->
+            <div class="project-visual"><img src="images/site.png" alt="Portfolio site" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
   </section>
 
   <section>
@@ -117,29 +280,16 @@ Since April 2026 — personal projects: Python tools, a PostgreSQL + Grafana sta
     <div>
       <article class="job">
         <div class="job-head">
-          <h3 data-ru="Личные проекты">Personal Projects</h3>
-          <span class="date mono" data-ru="Апрель 2026 – Настоящее время">Apr 2026 – Present</span>
-        </div>
-        <p class="co" data-ru="Пет-проекты — github.com/danarieel">Pet projects — github.com/danarieel</p>
-        <ul>
-          <li data-ru="Python: Telegram-бот для конвертации резюме, CLI для обработки данных, генератор PDF-резюме для этого сайта">Python: Telegram bot for resume conversion, CLI for data processing, PDF résumé generator for this site</li>
-          <li data-ru="Инфраструктурные лабораторные: стек PostgreSQL + Grafana в Docker Compose, nginx и systemd, Bash-скрипт отчёта">Infrastructure labs: PostgreSQL + Grafana stack in Docker Compose, nginx and systemd, Bash report script</li>
-          <li data-ru="Локальные LLM (Ollama) и n8n: AI-пайплайны для автоматизации процессов">Local LLMs (Ollama) and n8n: AI pipelines for process automation</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
           <h3 data-ru="Инженер технической поддержки (L1→L2)">Technical Support Engineer (L1→L2)</h3>
           <span class="date mono" data-ru="Март 2025 – Апрель 2026">Mar 2025 – Apr 2026</span>
         </div>
-        <p class="co" data-ru="Evercode Lab — криптообменный сервис, удалённо">Evercode Lab — crypto exchange service, remote</p>
+        <p class="co" data-ru="Evercode Lab — международный криптообменник, удалённо">Evercode Lab — international crypto exchange, remote</p>
         <ul>
           <li data-ru="Работал в международной среде: вся коммуникация с пользователями и B2B-партнёрами на английском (переписка, документация, эскалации)">Worked in an international environment: all communication with users and B2B partners in English (correspondence, documentation, escalations)</li>
           <li data-ru="Прошёл путь от L1 до L2 (повышение в январе 2026); обрабатывал высокий поток обращений пользователей и партнёров (B2B) через Zendesk, Telegram, Slack в рамках жёсткого SLA (95–100% по внутренней статистике); на L1 ~4 000 обращений, 30–80 в день">Grew from L1 to L2 (promoted Jan 2026); handled a high volume of user and partner (B2B) requests via Zendesk, Telegram, Slack within a strict SLA (95–100% internal stats); ~4,000 requests on L1, 30–80 per day</li>
           <li data-ru="Разбирал сложные L2-инциденты: поиск первопричин через PostgreSQL, Grafana / Zabbix, Postman и DBeaver; эскалация на L3 и в разработку с шагами воспроизведения и фрагментами логов">Investigated complex L2 incidents: root-cause analysis via PostgreSQL, Grafana / Zabbix, Postman and DBeaver; escalated to L3 and development with reproduction steps and log fragments</li>
           <li data-ru="На L2 закрывал задачи, переданные с L1; отслеживал новости бирж (приостановка вводов/выводов), оценивал влияние на сервис и создавал задачи в Jira">As L2: closed tasks passed from L1; tracked exchange notices (deposit/withdrawal suspensions), assessed service impact and created Jira tickets</li>
-          <li data-ru="Взаимодействовал с представителями бирж и обменников (B2B), анализировал изменения в их работе и эскалировал риски для продукта">Communicated with exchange and exchanger representatives (B2B), analyzed changes in their operations and escalated product risks</li>
+          <li data-ru="Взаимодействовал с представителями бирж, обменников и фиат-провайдеров (B2B) на английском; анализировал изменения в их работе и эскалировал риски для продукта">Communicated with exchanges, exchangers and fiat providers (B2B) in English; analyzed changes in their operations and escalated product risks</li>
           <li data-ru="Предложил правило обработки депозитов без обязательного идентификатора (memo) — стало стандартом команды; предложил категоризацию чатов в Zendesk по типу обращения — внедрил тимлид">Proposed a handling rule for deposits without the mandatory identifier (memo), now team standard; proposed Zendesk chat categorization by request type, rolled out by the team lead</li>
           <li data-ru="Работал с Legal &amp; Compliance по AML-кейсам; связующее звено между Dev, QA, Compliance и Account Management; поддерживал базу знаний в Confluence, обучил двух сотрудников">Worked with Legal &amp; Compliance on AML cases; liaison between Dev, QA, Compliance and Account Management; maintained the Confluence knowledge base, trained two colleagues</li>
         </ul>
@@ -178,10 +328,10 @@ Since April 2026 — personal projects: Python tools, a PostgreSQL + Grafana sta
     <div class="skills">
       <div class="kv"><span class="k mono" data-ru="База данных">Database</span><span>SQL / PostgreSQL</span></div>
       <div class="kv"><span class="k mono">API</span><span>REST / Postman</span></div>
-      <div class="kv"><span class="k mono" data-ru="Мониторинг">Monitoring</span><span>Grafana / Zabbix</span></div>
+      <div class="kv"><span class="k mono" data-ru="Мониторинг">Monitoring</span><span>Grafana / Zabbix / Prometheus (basic)</span></div>
       <div class="kv"><span class="k mono" data-ru="Безопасность">Security</span><span>Wazuh / SIEM / WAF / Wireshark / NetFlow</span></div>
       <div class="kv"><span class="k mono" data-ru="Инфраструктура">Infrastructure</span><span>Linux (systemd, nginx, cron) / Docker, Docker Compose, LXC (basic) / VMware vSphere / SSH</span></div>
-      <div class="kv"><span class="k mono" data-ru="Автоматизация и AI">Automation &amp; AI</span><span data-ru="Bash / Python / Git / GitHub / n8n (изучаю) / Ollama">Bash / Python / Git / GitHub / n8n (learning) / Ollama</span></div>
+      <div class="kv"><span class="k mono" data-ru="Автоматизация и AI">Automation &amp; AI</span><span data-ru="Bash / Python (с LLM) / Git / GitHub / n8n / Ollama">Bash / Python (with LLM) / Git / GitHub / n8n / Ollama</span></div>
       <div class="kv"><span class="k mono" data-ru="Инструменты">Tools</span><span>Jira / Confluence / Zendesk / Slack / DBeaver / Blockchain Explorers</span></div>
       <div class="kv"><span class="k mono" data-ru="Домен">Domain</span><span>Fintech / Crypto / Web3</span></div>
       <div class="kv"><span class="k mono" data-ru="Языки">Languages</span><span data-ru="Английский B1 / Русский родной">English B1 / Russian native</span></div>
@@ -233,6 +383,20 @@ Since April 2026 — personal projects: Python tools, a PostgreSQL + Grafana sta
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (_) {}
   if (saved === 'ru') setLang('ru');
+
+  // --- Accordion with blur ---
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+  cards.forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var wasExpanded = card.classList.contains('expanded');
+      cards.forEach(function (c) { c.classList.remove('expanded', 'blurred'); });
+      if (!wasExpanded) {
+        card.classList.add('expanded');
+        cards.forEach(function (c) { if (c !== card) c.classList.add('blurred'); });
+      }
+    });
+  });
 })();
 </script>
 </body>
