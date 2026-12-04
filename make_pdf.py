@@ -129,9 +129,8 @@ def build(l, out, scale=1.0):
         P.append(Paragraph(escape(' '.join(para.split())), st('p', ld=13.4, spaceAfter=3)))
 
     M = []
-    proj = sec('Projects')
-    if proj is not None:
-        M += head(T(proj.find('h2'), l)) + entries(proj)
+    # Projects в PDF не выводим — они есть на сайте и в GitHub.
+    # Ссылка на сайт и репозитории уже в шапке (header_text).
     exp = sec('Experience')
     if exp is not None:
         M += head(T(exp.find('h2'), l)) + entries(exp)
