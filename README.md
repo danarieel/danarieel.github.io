@@ -1,45 +1,50 @@
 # danarieel.github.io
 
-[English](#english) | [Русский](#русский)
+Static bilingual portfolio and CV website built with HTML, CSS, and vanilla JavaScript. English and Russian CV PDFs are generated from the site content with Python.
 
----
+## Stack
 
-## Русский
-Статический сайт на HTML, CSS и vanilla JS, без сборки. PDF-версии резюме собираются скриптом на Python.
+- HTML5, CSS3, vanilla JavaScript
+- Python 3
+- Beautiful Soup, ReportLab, pypdf
 
-**Структура:**
-- `index.html` — сайт и тексты (RU/EN).
-- `make_pdf.py` — скрипт для генерации PDF.
-- `vitalyv_cv_ru.pdf`, `vitalyv_cv_en.pdf` — сгенерированные файлы.
+## Features
 
-**Как собрать PDF:**
-1. Установите зависимости: `pip install -r requirements.txt`
-2. Запустите: `python make_pdf.py`
+- Responsive portfolio with EN/RU language switching
+- Expandable project cards
+- Experience, skills, education, and course sections
+- Dark-themed, single-page PDF CV generation in English and Russian
 
-**Как открыть сайт локально:**
-Просто откройте файл `index.html` в браузере.
+## Quick Start
 
-**Ссылка:** [danarieel.github.io](https://danarieel.github.io)
+Create and activate a virtual environment:
 
-**Лицензия:** MIT
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
----
+On Windows PowerShell:
 
-## English
-Static site built with HTML, CSS, and vanilla JS, no build step. PDF resume versions are generated via a Python script.
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-**Structure:**
-- `index.html` — site and texts (RU/EN).
-- `make_pdf.py` — PDF generation script.
-- `vitalyv_cv_ru.pdf`, `vitalyv_cv_en.pdf` — generated files.
+Install dependencies and generate both CV PDFs:
 
-**How to build PDFs:**
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run: `python make_pdf.py`
+```bash
+python -m pip install -r requirements.txt
+python make_pdf.py
+```
 
-**How to open the site locally:**
-Just open `index.html` in your browser.
+Open `index.html` in a browser to view the site.
 
-**Link:** [danarieel.github.io](https://danarieel.github.io)
+## Environment
 
-**License:** MIT
+No environment variables are required. The PDF generator needs a system font with Cyrillic support. It checks common DejaVu Sans, Liberation Sans, and Windows Arial locations.
+
+## Deployment
+
+The repository is published through GitHub Pages:
+
+https://danarieel.github.io/
