@@ -27,7 +27,7 @@
 |---|---|
 | Frontend | HTML5, CSS3, vanilla JavaScript |
 | PDF | Python 3.12, Beautiful Soup, ReportLab, pypdf |
-| Тестирование | unittest, Playwright 1.65.2, axe-core 4.14.1 |
+| Тестирование | pytest, unittest, Playwright 1.65.2, axe-core 4.14.1 |
 | CI/CD | GitHub Actions |
 | Деплой | GitHub Pages |
 
@@ -173,7 +173,7 @@ GitHub Actions запускает `python -m pytest -q`, сборку обоих
 |---|---|
 | Frontend | HTML5, CSS3, vanilla JavaScript |
 | PDF | Python 3.12, Beautiful Soup, ReportLab, pypdf |
-| Testing | unittest, Playwright 1.65.2, axe-core 4.14.1 |
+| Testing | pytest, unittest, Playwright 1.65.2, axe-core 4.14.1 |
 | CI/CD | GitHub Actions |
 | Deployment | GitHub Pages |
 
@@ -230,7 +230,7 @@ Run Python tests, style checks, and the security audit:
 
 ```bash
 python -m pycodestyle --max-line-length=88 scripts tests
-python -m unittest discover --start-directory tests --verbose
+python -m pytest -q
 python scripts/security_audit.py
 python scripts/security_audit.py --history
 pip-audit
