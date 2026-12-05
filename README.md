@@ -55,7 +55,7 @@ Run tests and repository security checks:
 
 ```bash
 python -m pycodestyle --max-line-length=88 scripts tests
-pip-audit -r requirements.txt
+pip-audit
 python -m unittest discover --start-directory tests --verbose
 python scripts/security_audit.py
 python scripts/security_audit.py --history
