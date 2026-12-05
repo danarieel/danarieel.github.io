@@ -2,7 +2,7 @@
 
 [English](#english) | [Русский](#русский)
 
-Персональное портфолио и CV на двух языках: адаптивный сайт на HTML, CSS и vanilla JavaScript с генерацией PDF-резюме на русском и английском.
+A bilingual personal portfolio and CV built with HTML, CSS, and vanilla JavaScript, including generated Russian and English PDF resumes.
 
 ---
 
