@@ -183,7 +183,7 @@ jobs:
 
       - name: Install pinned Playwright test runner
         run: |
-          npm install --global --no-audit --no-fund @playwright/test@1.65.2
+          npm install --global --no-audit --no-fund @playwright/test@1.65.2 @axe-core/playwright@4.14.1
           echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
 
       - name: Install Chromium and system dependencies
