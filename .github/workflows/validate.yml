@@ -167,7 +167,7 @@ jobs:
   browser-e2e:
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -186,8 +186,8 @@ jobs:
           npm install --global --no-audit --no-fund @playwright/test@1.65.2 @axe-core/playwright@4.14.1
           echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
 
-      - name: Install Chromium and system dependencies
-        run: playwright install --with-deps chromium
+      - name: Install Chromium, Firefox, WebKit and system dependencies
+        run: playwright install --with-deps chromium firefox webkit
 
       - name: Run browser end-to-end tests
         run: playwright test

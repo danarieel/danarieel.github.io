@@ -61,11 +61,11 @@ python scripts/security_audit.py
 python scripts/security_audit.py --history
 ```
 
-Run browser end-to-end tests (requires Node.js 24 and Chromium):
+Run browser end-to-end tests (requires Node.js 24 and Chromium, Firefox, and WebKit):
 
 ```bash
 npm install --global @playwright/test@1.65.2 @axe-core/playwright@4.14.1
-playwright install chromium
+playwright install chromium firefox webkit
 NODE_PATH="$(npm root --global)" playwright test
 ```
 
