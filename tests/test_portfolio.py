@@ -139,6 +139,11 @@ class PortfolioHtmlTests(unittest.TestCase):
         self.assertIsNotNone(social_title)
         self.assertEqual(social_title.get("content"), document_title)
 
+    def test_status_is_inside_banner_landmark(self) -> None:
+        status = self.soup.select_one(".top .status")
+        self.assertIsNotNone(status)
+        self.assertIsNotNone(status.find_parent("header"))
+
     def test_language_switcher_uses_navigation_landmark(self) -> None:
         navigation = self.soup.select_one('nav.lang[aria-label="Language"]')
         self.assertIsNotNone(navigation)
