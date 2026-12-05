@@ -450,6 +450,10 @@ def build_pdf(
 
     profile_section = require_section(soup, "Profile")
     profile_element = profile_section.find("p", class_="profile")
+    if profile_element is None:
+        raise PortfolioStructureError(
+            "The Profile section must contain a non-empty profile paragraph."
+        )
     profile_text = plain_text(profile_element, language, separator="\\n")
     profile_flowables = [
         Paragraph(escape(" ".join(paragraph.split())), styles["profile"])

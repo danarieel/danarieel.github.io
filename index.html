@@ -83,12 +83,16 @@
   }
   .project-card .co { margin: 4px 0 0; }
   
-  .project-card .details {
+  .project-card .details { display: block; margin-top: 14px; }
+  html.js .project-card .details {
     display: grid; grid-template-rows: 0fr;
     transition: grid-template-rows .4s ease, opacity .3s ease, margin .3s ease;
     opacity: 0; margin-top: 0;
   }
-  .project-card.expanded .details { grid-template-rows: 1fr; opacity: 1; margin-top: 14px; }
+  html.js .project-card.expanded .details {
+    grid-template-rows: 1fr; opacity: 1; margin-top: 14px;
+  }
+  html:not(.js) .project-toggle { display: none; }
   .project-card .details > div { overflow: hidden; min-height: 0; }
   .project-card .details ul { list-style: none; }
   .project-card .details li { position: relative; padding-left: 18px; margin-top: 5px; max-width: 70ch; }
@@ -111,9 +115,13 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       scroll-behavior: auto !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    .project-card.blurred {
+      filter: none !important;
+      transform: none !important;
+      opacity: 1 !important;
     }
   }
   @media print {
@@ -178,17 +186,17 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 <article class="project-card" data-project="infra-lab">
         <div class="project-head">
           <h3 id="project-name-infra-lab"><a href="https://github.com/danarieel/infra-lab" target="_blank" rel="noopener noreferrer">infra-lab</a></h3>
-          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-infra-lab" aria-labelledby="project-name-infra-lab project-toggle-label-infra-lab"><span id="project-toggle-label-infra-lab" data-ru="Подробнее">Details</span></button>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-infra-lab" aria-labelledby="project-name-infra-lab project-toggle-label-infra-lab"><span class="project-toggle-label" id="project-toggle-label-infra-lab" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Docker · Prometheus · Grafana · Nginx">Docker · Prometheus · Grafana · Nginx</span>
         </div>
         <p class="co" data-ru="Учебный стенд по Observability и управлению логами в едином Docker Compose.">Educational infrastructure lab for Observability and log management in a single Docker Compose stack.</p>
-        <div class="details" id="project-details-infra-lab" aria-hidden="true" inert>
+        <div class="details" id="project-details-infra-lab">
           <div>
             <ul>
               <li data-ru="Задача: Единый воспроизводимый стенд для практики мониторинга сервисов, алертинга и анализа логов Nginx. Это учебная инфраструктура, а не production-система.">Problem: A single, reproducible lab is needed to practice service observability, alerting and Nginx log analysis without presenting a learning environment as production infrastructure.</li>
               <li data-ru="Архитектура: Docker Compose объединяет Nginx, Prometheus, Alertmanager, Grafana, node_exporter, postgres_exporter и PostgreSQL. Nginx служит точкой входа, Prometheus собирает метрики, Grafana отображает их.">Architecture: Docker Compose connects Nginx, Prometheus, Alertmanager, Grafana, node_exporter, postgres_exporter and PostgreSQL. Nginx provides the entry point; Prometheus scrapes metrics; Grafana visualizes them.</li>
               <li data-ru="Реализация: Подготовлены дашборды и правила алертинга, тестовые данные PostgreSQL и Bash/awk-отчёт по access.log Nginx с ручным запуском или через cron.">Implementation: Provisioned dashboards and alert rules, added synthetic PostgreSQL data, and built a Bash/awk report for Nginx access logs that can run manually or via cron.</li>
-              <li data-ru="Решения и ограничения: Компоненты разделены по модулям, но запускаются как единый стенд; метрики хоста и БД собираются экспортерами. Документированы ограничения Docker Desktop и отсутствие метрик уровня контейнеров.">Decisions & limits: Kept components modular while composing them into one lab; used exporters for host and database metrics. Documented known limitations, including Docker Desktop metric scope and missing container-level metrics.</li>
+              <li data-ru="Решения и ограничения: Компоненты разделены по модулям, но запускаются как единый стенд; метрики хоста и БД собираются экспортерами. Документированы ограничения Docker Desktop и отсутствие метрик уровня контейнеров.">Decisions &amp; limits: Kept components modular while composing them into one lab; used exporters for host and database metrics. Documented known limitations, including Docker Desktop metric scope and missing container-level metrics.</li>
             </ul>
           </div>
         </div>
@@ -197,11 +205,11 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 <article class="project-card" data-project="orkestra">
         <div class="project-head">
           <h3 id="project-name-orkestra"><a href="https://github.com/danarieel/orkestra" target="_blank" rel="noopener noreferrer">orkestra</a></h3>
-          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-orkestra" aria-labelledby="project-name-orkestra project-toggle-label-orkestra"><span id="project-toggle-label-orkestra" data-ru="Подробнее">Details</span></button>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-orkestra" aria-labelledby="project-name-orkestra project-toggle-label-orkestra"><span class="project-toggle-label" id="project-toggle-label-orkestra" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="n8n · Ollama · PostgreSQL · Grafana">n8n · Ollama · PostgreSQL · Grafana</span>
         </div>
         <p class="co" data-ru="Мультиагентный пайплайн на локальных LLM: Диспетчер, Аналитик и Ревьюер.">Multi-agent pipeline on local LLMs: Dispatcher, Analyst and Reviewer.</p>
-        <div class="details" id="project-details-orkestra" aria-hidden="true" inert>
+        <div class="details" id="project-details-orkestra">
           <div>
             <ul>
               <li data-ru="Назначение: Локальный конвейер, который превращает неструктурированный ввод в проверенный и отслеживаемый результат с помощью трёх специализированных агентов.">Purpose: A self-hosted workflow that turns an unstructured input into a reviewed, traceable result using three specialized local-model agents.</li>
@@ -216,11 +224,11 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 <article class="project-card" data-project="chat2ctx">
         <div class="project-head">
           <h3 id="project-name-chat2ctx"><a href="https://github.com/danarieel/chat2ctx" target="_blank" rel="noopener noreferrer">chat2ctx</a></h3>
-          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-chat2ctx" aria-labelledby="project-name-chat2ctx project-toggle-label-chat2ctx"><span id="project-toggle-label-chat2ctx" data-ru="Подробнее">Details</span></button>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-chat2ctx" aria-labelledby="project-name-chat2ctx project-toggle-label-chat2ctx"><span class="project-toggle-label" id="project-toggle-label-chat2ctx" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Python · CLI · стандартная библиотека">Python · CLI · standard library</span>
         </div>
         <p class="co" data-ru="Локальный CLI: конвертирует выгрузки ChatGPT, Claude и Grok в Markdown и проверяет на утечку данных.">Local CLI: converts ChatGPT, Claude and Grok exports to Markdown and scans for data leaks.</p>
-        <div class="details" id="project-details-chat2ctx" aria-hidden="true" inert>
+        <div class="details" id="project-details-chat2ctx">
           <div>
             <ul>
               <li data-ru="Задача: Экспорты переписок неудобно использовать как структурированный контекст; перед публикацией в них нужно искать персональные данные и секреты.">Problem: Conversation exports are difficult to reuse as clean context and may contain personal data or credentials that should not be shared.</li>
@@ -235,11 +243,11 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
       <article class="project-card" data-project="job-hunter">
         <div class="project-head">
           <h3 id="project-name-job-hunter"><a href="https://github.com/danarieel/job-hunter" target="_blank" rel="noopener noreferrer">job-hunter</a></h3>
-          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-job-hunter" aria-labelledby="project-name-job-hunter project-toggle-label-job-hunter"><span id="project-toggle-label-job-hunter" data-ru="Подробнее">Details</span></button>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-job-hunter" aria-labelledby="project-name-job-hunter project-toggle-label-job-hunter"><span class="project-toggle-label" id="project-toggle-label-job-hunter" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono">Python · SQLite · Telegram · LLM</span>
         </div>
         <p class="co" data-ru="Личный проект: конвейер сбора и оценки вакансий с уведомлениями в Telegram.">Personal project: a job collection and scoring pipeline with Telegram notifications.</p>
-        <div class="details" id="project-details-job-hunter" aria-hidden="true" inert>
+        <div class="details" id="project-details-job-hunter">
           <div>
             <ul>
               <li data-ru="Назначение: автоматизировать сбор вакансий и первичную оценку их релевантности для дальнейшего ручного просмотра.">Purpose: automate vacancy collection and initial relevance scoring for later human review.</li>
@@ -254,11 +262,11 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 <article class="project-card" data-project="lorequest">
         <div class="project-head">
           <h3 id="project-name-lorequest"><a href="https://github.com/danarieel/lorequest" target="_blank" rel="noopener noreferrer">lorequest</a></h3>
-          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-lorequest" aria-labelledby="project-name-lorequest project-toggle-label-lorequest"><span id="project-toggle-label-lorequest" data-ru="Подробнее">Details</span></button>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-lorequest" aria-labelledby="project-name-lorequest project-toggle-label-lorequest"><span class="project-toggle-label" id="project-toggle-label-lorequest" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Python · aiogram · LLM (API/Ollama)">Python · aiogram · LLM (API/Ollama)</span>
         </div>
         <p class="co" data-ru="Текстовый квест в Telegram: сюжет и логика в YAML, LLM генерирует комментарии рассказчика.">Telegram text-quest: plot and logic in YAML, LLM generates narrator commentary.</p>
-        <div class="details" id="project-details-lorequest" aria-hidden="true" inert>
+        <div class="details" id="project-details-lorequest">
           <div>
             <ul>
               <li data-ru="Назначение: Движок текстовых квестов для Telegram, который отделяет авторский сюжет от логики приложения и использует LLM как ограниченного рассказчика.">Purpose: A Telegram text-quest engine that separates authored story content from runtime behavior and uses an LLM as a constrained narrator.</li>
@@ -273,11 +281,11 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 <article class="project-card" data-project="hh-rtf2pdf">
         <div class="project-head">
           <h3 id="project-name-hh-rtf2pdf"><a href="https://github.com/danarieel/hh-rtf2pdf" target="_blank" rel="noopener noreferrer">hh-rtf2pdf</a></h3>
-          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-hh-rtf2pdf" aria-labelledby="project-name-hh-rtf2pdf project-toggle-label-hh-rtf2pdf"><span id="project-toggle-label-hh-rtf2pdf" data-ru="Подробнее">Details</span></button>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-hh-rtf2pdf" aria-labelledby="project-name-hh-rtf2pdf project-toggle-label-hh-rtf2pdf"><span class="project-toggle-label" id="project-toggle-label-hh-rtf2pdf" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Python · aiogram · ReportLab">Python · aiogram · ReportLab</span>
         </div>
         <p class="co" data-ru="Telegram-бот: конвертирует стандартные RTF-выгрузки hh.ru в стильные тёмные PDF.">Telegram bot: converts hh.ru RTF exports into stylish dark-themed PDFs.</p>
-        <div class="details" id="project-details-hh-rtf2pdf" aria-hidden="true" inert>
+        <div class="details" id="project-details-hh-rtf2pdf">
           <div>
             <ul>
               <li data-ru="Назначение: Локальный конвертер RTF-экспортов резюме hh.ru в структурированный PDF с тёмным оформлением.">Purpose: A local converter for hh.ru RTF resume exports that produces a structured, dark-themed PDF.</li>
@@ -292,11 +300,11 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 <article class="project-card" data-project="site">
         <div class="project-head">
           <h3 id="project-name-site"><a href="https://github.com/danarieel/danarieel.github.io" target="_blank" rel="noopener noreferrer">danarieel.github.io</a></h3>
-          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-site" aria-labelledby="project-name-site project-toggle-label-site"><span id="project-toggle-label-site" data-ru="Подробнее">Details</span></button>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-site" aria-labelledby="project-name-site project-toggle-label-site"><span class="project-toggle-label" id="project-toggle-label-site" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="HTML · CSS · JS · Python">HTML · CSS · JS · Python</span>
         </div>
         <p class="co" data-ru="Сайт-портфолио с тёмной темой, переключением RU/EN и генерацией PDF-резюме.">Personal portfolio site with dark theme, RU/EN toggle and generated PDF resumes.</p>
-        <div class="details" id="project-details-site" aria-hidden="true" inert>
+        <div class="details" id="project-details-site">
           <div>
             <ul>
               <li data-ru="Назначение: Лёгкое двуязычное техническое портфолио и CV, которое объясняет проекты без необходимости сразу переходить на GitHub.">Purpose: A lightweight bilingual technical portfolio and CV, designed to explain project work without requiring visitors to open GitHub first.</li>
@@ -396,6 +404,7 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-ru]'));
   els.forEach(function (e) { e.setAttribute('data-en', e.textContent.trim()); });
 
@@ -404,6 +413,14 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
     els.forEach(function (e) { e.textContent = e.getAttribute('data-' + l); });
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === l));
+    });
+    document.querySelectorAll('.project-toggle').forEach(function (toggle) {
+      var label = toggle.querySelector('.project-toggle-label');
+      if (!label) return;
+      var expanded = toggle.getAttribute('aria-expanded') === 'true';
+      label.textContent = expanded
+        ? label.getAttribute('data-close-' + l)
+        : label.getAttribute('data-' + l);
     });
     try { localStorage.setItem('lang', l); } catch (_) {}
   }
@@ -422,6 +439,9 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
     var toggle = card.querySelector('.project-toggle');
     var details = card.querySelector('.details');
     if (!toggle || !details) return;
+
+    details.setAttribute('aria-hidden', 'true');
+    details.setAttribute('inert', '');
 
     toggle.addEventListener('click', function () {
       var wasExpanded = toggle.getAttribute('aria-expanded') === 'true';
@@ -445,6 +465,17 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           if (item !== card) item.classList.add('blurred');
         });
       }
+
+      var language = document.documentElement.lang || 'en';
+      cards.forEach(function (item) {
+        var itemToggle = item.querySelector('.project-toggle');
+        var label = itemToggle && itemToggle.querySelector('.project-toggle-label');
+        if (!label) return;
+        var expanded = itemToggle.getAttribute('aria-expanded') === 'true';
+        label.textContent = expanded
+          ? label.getAttribute('data-close-' + language)
+          : label.getAttribute('data-' + language);
+      });
     });
   });
 })();

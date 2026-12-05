@@ -75,8 +75,16 @@ class PortfolioHtmlTests(unittest.TestCase):
             )
             self.assertEqual(toggle.get("aria-expanded"), "false")
             self.assertEqual(toggle.get("aria-controls"), details.get("id"))
-            self.assertEqual(details.get("aria-hidden"), "true")
-            self.assertIn("inert", details.attrs)
+            self.assertIsNone(details.get("aria-hidden"))
+            self.assertNotIn("inert", details.attrs)
+
+    def test_project_details_are_hidden_only_after_javascript_enhancement(self) -> None:
+        script = self.soup.find("script")
+        self.assertIsNotNone(script)
+        script_text = script.get_text()
+        self.assertIn("document.documentElement.classList.add('js')", script_text)
+        self.assertIn("details.setAttribute('aria-hidden', 'true')", script_text)
+        self.assertIn("details.setAttribute('inert', '')", script_text)
 
     def test_self_study_is_not_listed_as_employment(self) -> None:
         sections = self.soup.select("section")
