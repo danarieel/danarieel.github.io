@@ -101,7 +101,9 @@ SECRET_RULES: Final[tuple[SecretRule, ...]] = (
         "generic-credential-assignment",
         re.compile(
             r"""(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|"""
-            r"""password|secret|token)\s*[:=]\s*(?:["'][^"'\r\n]{12,}["']|[A-Za-z0-9_./+=-]{20,})(?![A-Za-z0-9_./+=-])"""
+            r"""password|secret|token)\s*[:=]\s*"""
+            r"""(?:["'][^"'\r\n]{12,}["']|[A-Za-z0-9_./+=-]{20,})"""
+            r"""(?![A-Za-z0-9_./+=-])"""
         ),
     ),
     SecretRule(
