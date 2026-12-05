@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitaly Vasilchenko · L2 Support &amp; Operations</title>
-<meta name="description" content="L2 Support & Operations. Fintech/crypto, Linux, Docker, PostgreSQL. Moving into AI Ops and Infrastructure. Remote.">
+<title>Vitaly Vasilchenko · L2 Support → Infrastructure / AI Ops</title>
+<meta name="theme-color" content="#0D0F12">
+<meta name="description" content="L2 Support engineer moving into Infrastructure and AI Ops. Fintech/Web3, Linux, Docker, PostgreSQL, monitoring, automation and Python tools.">
 <meta property="og:title" content="Vitaly Vasilchenko · L2 Support & Operations">
-<meta property="og:description" content="L2 Support & Operations. Fintech/crypto, Linux, Docker, PostgreSQL. Moving into AI Ops and Infrastructure. Remote.">
+<meta property="og:description" content="Fintech/Web3 support, incident troubleshooting, infrastructure labs and automation projects.">
+<meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danarieel.github.io/">
 <link rel="canonical" href="https://danarieel.github.io/">
@@ -29,6 +31,11 @@
   :focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
   .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 48px; }
+  .skip-link {
+    position: absolute; left: -9999px; top: auto; z-index: 1000;
+    padding: 8px 12px; background: var(--fg); color: var(--bg);
+  }
+  .skip-link:focus { left: 24px; top: 12px; }
   .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; font-size: 13px; }
   .status::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--ac); margin-right: 10px; }
   .lang button { font: inherit; background: none; border: 0; color: var(--dim); cursor: pointer; padding: 2px 6px; letter-spacing: .06em; }
@@ -53,15 +60,22 @@
   /* --- Projects: accordion + blur --- */
   .projects-grid { display: grid; gap: 14px; }
   .project-card {
-    border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px;
     transition: filter .35s ease, opacity .35s ease, transform .35s ease, border-color .25s ease, background .25s ease;
-    will-change: filter, opacity, transform; position: relative;
+    position: relative;
   }
   .project-card:hover { border-color: color-mix(in srgb, var(--ac) 55%, var(--line)); }
-  .project-card.blurred { filter: blur(3px); opacity: .35; transform: scale(.97); pointer-events: none; }
+  .project-card.blurred { filter: blur(3px); opacity: .35; transform: scale(.97); }
   .project-card.expanded { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 4%, transparent); cursor: default; }
   .project-card .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
   .project-card .project-head .date { font-size: 11.5px; }
+  .project-toggle {
+    border: 1px solid var(--line); background: transparent; color: var(--dim);
+    padding: 4px 9px; font: inherit; font-size: 11px; cursor: pointer;
+  }
+  .project-toggle:hover, .project-card.expanded .project-toggle {
+    border-color: var(--ac); color: var(--ac);
+  }
   .project-card .co { margin: 4px 0 0; }
   
   .project-card .details {
@@ -75,11 +89,6 @@
   .project-card .details li { position: relative; padding-left: 18px; margin-top: 5px; max-width: 70ch; }
   .project-card .details li::before { content: '–'; position: absolute; left: 0; color: var(--dim); }
 
-  /* Стили для картинок внутри карточек */
-  .project-visual { display: none; } /* временно, пока нет картинок */
-  .project-visual { margin-top: 16px; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); background: #000; }
-  .project-visual img { width: 100%; display: block; opacity: 0.9; }
-
   .kv { display: grid; grid-template-columns: 150px 1fr auto; gap: 4px 16px; padding: 9px 0; border-top: 1px solid var(--line); }
   .kv:first-child { border-top: 0; padding-top: 0; }
   .kv .k { font-size: 13px; color: var(--dim); }
@@ -90,7 +99,15 @@
     section { grid-template-columns: 1fr; gap: 14px; }
     .kv, .skills .kv { grid-template-columns: 1fr; }
     .kv .p { text-align: left; }
-    .project-card.blurred { filter: none; opacity: .55; transform: none; pointer-events: auto; }
+    .project-card.blurred { filter: none; opacity: .55; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   @media print {
     :root { --bg: #fff; --fg: #000; --ac: #000; }
@@ -102,6 +119,7 @@
 </head>
 <body>
 <div class="wrap">
+  <a class="skip-link mono" href="#main-content" data-ru="Перейти к содержимому">Skip to content</a>
 
   <div class="top mono">
     <span class="status" data-ru="Удалённо · РФ и зарубежные рынки">Remote · RU &amp; International markets</span>
@@ -110,6 +128,7 @@
     </span>
   </div>
 
+  <main id="main-content">
   <header class="hero">
     <h1><span data-ru="Виталий">Vitaly</span> <span data-ru="Васильченко">Vasilchenko</span></h1>
     <p class="role">L2 Support → Infrastructure / AI Ops</p>
@@ -151,10 +170,11 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
       <article class="project-card" data-project="orkestra">
         <div class="project-head">
           <h3><a href="https://github.com/danarieel/orkestra" target="_blank" rel="noopener">orkestra</a></h3>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-orkestra" data-ru="Подробнее">Details</button>
           <span class="date mono" data-ru="n8n · Ollama · PostgreSQL · Grafana">n8n · Ollama · PostgreSQL · Grafana</span>
         </div>
         <p class="co" data-ru="Мультиагентный пайплайн на локальных LLM: Диспетчер, Аналитик и Ревьюер.">Multi-agent pipeline on local LLMs: Dispatcher, Analyst and Reviewer.</p>
-        <div class="details">
+        <div class="details" id="project-details-orkestra" aria-hidden="true" inert>
           <div>
             <ul>
               <li data-ru="Диспетчер классифицирует сырую мысль, Аналитик разбирает её на план, Ревьюер проверяет результат (approved / revise / reject)">Dispatcher classifies raw thought, Analyst breaks it into a plan, Reviewer checks the result (approved / revise / reject)</li>
@@ -162,8 +182,7 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
               <li data-ru="Grafana собирает дашборд для мониторинга статусов и метрик">Grafana builds a dashboard for monitoring statuses and metrics</li>
               <li data-ru="Стек: Shell, n8n, Ollama, PostgreSQL, Grafana">Stack: Shell, n8n, Ollama, PostgreSQL, Grafana</li>
             </ul>
-            <!-- Скриншот: dashboard Grafana или workflow n8n -->
-            <div class="project-visual"><img src="images/orkestra.png" alt="Orkestra workflow / Grafana dashboard" loading="lazy"></div>
+            
           </div>
         </div>
       </article>
@@ -172,10 +191,11 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
       <article class="project-card" data-project="infra-lab">
         <div class="project-head">
           <h3><a href="https://github.com/danarieel/infra-lab" target="_blank" rel="noopener">infra-lab</a></h3>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-infra-lab" data-ru="Подробнее">Details</button>
           <span class="date mono" data-ru="Docker · Prometheus · Grafana · Nginx">Docker · Prometheus · Grafana · Nginx</span>
         </div>
         <p class="co" data-ru="Учебный стенд по Observability и управлению логами в едином Docker Compose.">Educational infrastructure lab for Observability and log management in a single Docker Compose stack.</p>
-        <div class="details">
+        <div class="details" id="project-details-infra-lab" aria-hidden="true" inert>
           <div>
             <ul>
               <li data-ru="Observability: Prometheus + Alertmanager + Grafana + node_exporter + postgres_exporter + PostgreSQL с точкой входа через Nginx">Observability: Prometheus + Alertmanager + Grafana + node_exporter + postgres_exporter + PostgreSQL with Nginx entry point</li>
@@ -183,8 +203,7 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
               <li data-ru="Модульный монорепозиторий: каждый компонент в своей папке и со своим README, но вместе — единый учебный стенд">Modular monorepo: each component in its own folder with its own README, but together — a single learning stand</li>
               <li data-ru="Стек: HTML, Docker Compose, Prometheus, Grafana, Nginx, Bash">Stack: HTML, Docker Compose, Prometheus, Grafana, Nginx, Bash</li>
             </ul>
-            <!-- Скриншот: Grafana dashboard -->
-            <div class="project-visual"><img src="images/infra-lab.png" alt="infra-lab Grafana dashboard" loading="lazy"></div>
+            
           </div>
         </div>
       </article>
@@ -193,10 +212,11 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
       <article class="project-card" data-project="hh-rtf2pdf">
         <div class="project-head">
           <h3><a href="https://github.com/danarieel/hh-rtf2pdf" target="_blank" rel="noopener">hh-rtf2pdf</a></h3>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-hh-rtf2pdf" data-ru="Подробнее">Details</button>
           <span class="date mono" data-ru="Python · aiogram · ReportLab">Python · aiogram · ReportLab</span>
         </div>
         <p class="co" data-ru="Telegram-бот: конвертирует стандартные RTF-выгрузки hh.ru в стильные тёмные PDF.">Telegram bot: converts hh.ru RTF exports into stylish dark-themed PDFs.</p>
-        <div class="details">
+        <div class="details" id="project-details-hh-rtf2pdf" aria-hidden="true" inert>
           <div>
             <ul>
               <li data-ru="Принимает .rtf-файл с hh.ru, парсит его (контакты, опыт, навыки, образование) и генерирует PDF с кастомной вёрсткой">Accepts .rtf file from hh.ru, parses it (contacts, experience, skills, education) and generates a custom layout PDF</li>
@@ -204,8 +224,7 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
               <li data-ru="Код написан в паре с Claude; во время работы используется обычный Python без вызовов LLM и встроенного ИИ">Python code co-developed with Claude; runtime uses plain Python with no embedded AI or LLM calls</li>
               <li data-ru="Стек: Python, aiogram, ReportLab">Stack: Python, aiogram, ReportLab</li>
             </ul>
-            <!-- Скриншот: бот в телеге или итоговый PDF -->
-            <div class="project-visual"><img src="images/hh-rtf2pdf.png" alt="hh-rtf2pdf bot UI" loading="lazy"></div>
+            
           </div>
         </div>
       </article>
@@ -214,10 +233,11 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
       <article class="project-card" data-project="lorequest">
         <div class="project-head">
           <h3><a href="https://github.com/danarieel/lorequest" target="_blank" rel="noopener">lorequest</a></h3>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-lorequest" data-ru="Подробнее">Details</button>
           <span class="date mono" data-ru="Python · aiogram · LLM (API/Ollama)">Python · aiogram · LLM (API/Ollama)</span>
         </div>
         <p class="co" data-ru="Текстовый квест в Telegram: сюжет и логика в YAML, LLM генерирует комментарии рассказчика.">Telegram text-quest: plot and logic in YAML, LLM generates narrator commentary.</p>
-        <div class="details">
+        <div class="details" id="project-details-lorequest" aria-hidden="true" inert>
           <div>
             <ul>
               <li data-ru="Сюжет написан заранее и хранится в YAML-паках (packs/), логика игры — в Python (src/)">Plot is pre-written and stored in YAML packs (packs/), game logic in Python (src/)</li>
@@ -227,8 +247,7 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
               <li data-ru="В работе: релиз с автогенерацией сюжетов по персональным выборам игрока">In progress: release with auto-generated plots based on player's personal choices</li>
               <li data-ru="Стек: Python, aiogram, YAML, LLM API / Ollama">Stack: Python, aiogram, YAML, LLM API / Ollama</li>
             </ul>
-            <!-- Скриншот: диалог с ботом -->
-            <div class="project-visual"><img src="images/lorequest.png" alt="lorequest Telegram UI" loading="lazy"></div>
+            
           </div>
         </div>
       </article>
@@ -237,10 +256,11 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
       <article class="project-card" data-project="chat2ctx">
         <div class="project-head">
           <h3><a href="https://github.com/danarieel/chat2ctx" target="_blank" rel="noopener">chat2ctx</a></h3>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-chat2ctx" data-ru="Подробнее">Details</button>
           <span class="date mono" data-ru="Python · CLI · LLM">Python · CLI · LLM</span>
         </div>
         <p class="co" data-ru="Локальный CLI: конвертирует выгрузки ChatGPT, Claude и Grok в Markdown и проверяет на утечку данных.">Local CLI: converts ChatGPT, Claude and Grok exports to Markdown and scans for data leaks.</p>
-        <div class="details">
+        <div class="details" id="project-details-chat2ctx" aria-hidden="true" inert>
           <div>
             <ul>
               <li data-ru="Парсинг JSON-выгрузок из ChatGPT, Claude и Grok в чистый Markdown для дальнейшего анализа">Parse JSON exports from ChatGPT, Claude and Grok into clean Markdown for further analysis</li>
@@ -249,8 +269,7 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
               <li data-ru="Проверен тестами на синтетических данных">Tested on synthetic data</li>
               <li data-ru="Стек: Python (только stdlib)">Stack: Python (stdlib only)</li>
             </ul>
-            <!-- Скриншот: вывод в терминале -->
-            <div class="project-visual"><img src="images/chat2ctx.png" alt="chat2ctx CLI output" loading="lazy"></div>
+            
           </div>
         </div>
       </article>
@@ -259,10 +278,11 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
       <article class="project-card" data-project="site">
         <div class="project-head">
           <h3><a href="https://github.com/danarieel/danarieel.github.io" target="_blank" rel="noopener">danarieel.github.io</a></h3>
+          <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-site" data-ru="Подробнее">Details</button>
           <span class="date mono" data-ru="HTML · CSS · JS · Python">HTML · CSS · JS · Python</span>
         </div>
         <p class="co" data-ru="Сайт-портфолио с тёмной темой, переключением RU/EN и генерацией PDF-резюме.">Personal portfolio site with dark theme, RU/EN toggle and generated PDF resumes.</p>
-        <div class="details">
+        <div class="details" id="project-details-site" aria-hidden="true" inert>
           <div>
             <ul>
               <li data-ru="Адаптивный дизайн, двуязычность (EN/RU), аккордеон для проектов">Responsive design, bilingual (EN/RU), accordion for projects</li>
@@ -270,8 +290,7 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
               <li data-ru="Python-код генератора разработан в паре с Claude; во время работы он использует обычный Python и ReportLab без встроенного ИИ">Python generator code co-developed with Claude; at runtime it uses plain Python and ReportLab with no embedded AI</li>
               <li data-ru="Стек: HTML, CSS, JavaScript, Python (ReportLab)">Stack: HTML, CSS, JavaScript, Python (ReportLab)</li>
             </ul>
-            <!-- Скриншот: сайт -->
-            <div class="project-visual"><img src="images/site.png" alt="Portfolio site" loading="lazy"></div>
+            
           </div>
         </div>
       </article>
@@ -365,6 +384,8 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
     </div>
   </section>
 
+  </main>
+
   <footer class="mono">Vitaly Vasilchenko · qbwrkr@gmail.com · @qbwrkr</footer>
 </div>
 
@@ -390,16 +411,34 @@ Looking for a remote role: L2 support, infrastructure, automation (including AI-
   try { saved = localStorage.getItem('lang'); } catch (_) {}
   if (saved === 'ru') setLang('ru');
 
-  // --- Accordion with blur ---
+  // --- Accessible project accordion ---
   var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
   cards.forEach(function (card) {
-    card.addEventListener('click', function (e) {
-      if (e.target.closest('a')) return;
-      var wasExpanded = card.classList.contains('expanded');
-      cards.forEach(function (c) { c.classList.remove('expanded', 'blurred'); });
+    var toggle = card.querySelector('.project-toggle');
+    var details = card.querySelector('.details');
+    if (!toggle || !details) return;
+
+    toggle.addEventListener('click', function () {
+      var wasExpanded = toggle.getAttribute('aria-expanded') === 'true';
+
+      cards.forEach(function (item) {
+        item.classList.remove('expanded', 'blurred');
+        var itemToggle = item.querySelector('.project-toggle');
+        var itemDetails = item.querySelector('.details');
+        if (!itemToggle || !itemDetails) return;
+        itemToggle.setAttribute('aria-expanded', 'false');
+        itemDetails.setAttribute('aria-hidden', 'true');
+        itemDetails.setAttribute('inert', '');
+      });
+
       if (!wasExpanded) {
         card.classList.add('expanded');
-        cards.forEach(function (c) { if (c !== card) c.classList.add('blurred'); });
+        toggle.setAttribute('aria-expanded', 'true');
+        details.setAttribute('aria-hidden', 'false');
+        details.removeAttribute('inert');
+        cards.forEach(function (item) {
+          if (item !== card) item.classList.add('blurred');
+        });
       }
     });
   });
