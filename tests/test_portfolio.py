@@ -49,8 +49,16 @@ class PortfolioHtmlTests(unittest.TestCase):
         cards = self.soup.select("article.project-card")
         self.assertEqual(len(cards), 7)
         self.assertEqual(
-            [card.get('data-project') for card in cards],
-            ['infra-lab', 'orkestra', 'chat2ctx', 'job-hunter', 'lorequest', 'hh-rtf2pdf', 'site'],
+            [card.get("data-project") for card in cards],
+            [
+                "infra-lab",
+                "orkestra",
+                "chat2ctx",
+                "job-hunter",
+                "lorequest",
+                "hh-rtf2pdf",
+                "site",
+            ],
         )
 
         for card in cards:
@@ -77,14 +85,20 @@ class PortfolioHtmlTests(unittest.TestCase):
             and section.find("h2").get_text(strip=True) == "Experience",
         )
         self.assertIsNotNone(experience)
-        self.assertIsNone(experience.find(string=re.compile("Self-Study|Самообразование")))
+        self.assertIsNone(
+            experience.find(string=re.compile("Self-Study|Самообразование"))
+        )
         courses = self.soup.find(
             "section",
             lambda section: section.find("h2")
             and section.find("h2").get_text(strip=True) == "Courses",
         )
         self.assertIsNotNone(courses)
-        self.assertIsNotNone(courses.find(string=re.compile("Self-study labs|Самостоятельная практика")))
+        self.assertIsNotNone(
+            courses.find(
+                string=re.compile("Self-study labs|Самостоятельная практика")
+            )
+        )
 
     def test_ai_ops_is_not_claimed_as_commercial_positioning(self) -> None:
         role = self.soup.select_one("header.hero .role")
