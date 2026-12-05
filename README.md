@@ -16,7 +16,7 @@ A bilingual personal portfolio and CV website built with semantic HTML, CSS, and
 - Experience, skills, education, and course sections
 - Single-page English and Russian PDF resume generation
 - Repository and Git-history checks for common secrets and sensitive artifacts
-- Automated tests and PDF build validation
+- Automated Python, browser end-to-end, security, and PDF build validation
 
 ## Quick Start
 
@@ -51,7 +51,7 @@ Generate both PDF resumes:
 python scripts/make_pdf.py
 ```
 
-Run tests and repository security checks:
+Run tests, browser checks, and repository security checks:
 
 ```bash
 python -m pycodestyle --max-line-length=88 scripts tests
@@ -59,6 +59,14 @@ pip-audit
 python -m unittest discover --start-directory tests --verbose
 python scripts/security_audit.py
 python scripts/security_audit.py --history
+```
+
+Run browser end-to-end tests (requires Node.js 24 and Chromium):
+
+```bash
+npm install --global @playwright/test@1.65.2
+playwright install chromium
+NODE_PATH="$(npm root --global)" playwright test
 ```
 
 Open `index.html` in a browser to view the website.

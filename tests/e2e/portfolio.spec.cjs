@@ -1,0 +1,100 @@
+const { test, expect } = require("@playwright/test");
+
+test.describe("portfolio language switcher", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("switches between English and Russian", async ({ page }) => {
+    const languageNav = page.getByRole("navigation", { name: "Language" });
+    const english = languageNav.getByRole("button", { name: "EN" });
+    const russian = languageNav.getByRole("button", { name: "RU" });
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(english).toHaveAttribute("aria-pressed", "true");
+    await expect(russian).toHaveAttribute("aria-pressed", "false");
+
+    await russian.click();
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+    await expect(page.getByRole("heading", {
+      name: "Виталий Васильченко",
+    })).toBeVisible();
+    await expect(russian).toHaveAttribute("aria-pressed", "true");
+
+    await english.click();
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", {
+      name: "Vitaly Vasilchenko",
+    })).toBeVisible();
+  });
+
+  test("persists the selected language after reload", async ({ page }) => {
+    await page.getByRole("navigation", { name: "Language" })
+      .getByRole("button", { name: "RU" }).click();
+
+    await page.reload();
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+    await expect(page.getByRole("heading", {
+      name: "Виталий Васильченко",
+    })).toBeVisible();
+  });
+});
+
+test.describe("project accordion", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("opens one project and closes the previously expanded project", async ({ page }) => {
+    const cards = page.locator("article.project-card");
+    const first = cards.nth(0);
+    const second = cards.nth(1);
+    const firstToggle = first.getByRole("button", { name: "Details" });
+    const secondToggle = second.getByRole("button", { name: "Details" });
+    const firstDetails = first.locator(".details");
+    const secondDetails = second.locator(".details");
+
+    await firstToggle.click();
+    await expect(firstToggle).toHaveAttribute("aria-expanded", "true");
+    await expect(firstDetails).toHaveAttribute("aria-hidden", "false");
+    await expect(firstDetails).not.toHaveAttribute("inert", "");
+
+    await secondToggle.click();
+    await expect(firstToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(firstDetails).toHaveAttribute("aria-hidden", "true");
+    await expect(firstDetails).toHaveAttribute("inert", "");
+    await expect(secondToggle).toHaveAttribute("aria-expanded", "true");
+    await expect(secondDetails).toHaveAttribute("aria-hidden", "false");
+
+    await secondToggle.click();
+    await expect(secondToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(secondDetails).toHaveAttribute("inert", "");
+  });
+
+  test("supports keyboard activation", async ({ page }) => {
+    const toggle = page.locator("article.project-card")
+      .first().getByRole("button", { name: "Details" });
+
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    await page.keyboard.press("Space");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+test("does not introduce horizontal overflow on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
