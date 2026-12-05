@@ -103,7 +103,8 @@ jobs:
         run: "$PORTFOLIO_VENV/bin/pip-audit"
 
       - name: Scan repository and Git history
-        run: "$PORTFOLIO_VENV/bin/python" scripts/security_audit.py --history
+        run: |
+          "$PORTFOLIO_VENV/bin/python" scripts/security_audit.py --history
 
       - name: Set up Node.js for HTML validation
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
