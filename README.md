@@ -1,45 +1,84 @@
 # danarieel.github.io
 
-[English](#english) | [Русский](#русский)
+A bilingual personal portfolio and CV website built with semantic HTML, CSS, and vanilla JavaScript. English and Russian PDF resumes are generated from the same HTML source.
 
----
+## Stack
 
-## Русский
-Статический сайт на HTML, CSS и vanilla JS, без сборки. PDF-версии резюме собираются скриптом на Python.
+- HTML5, CSS3, vanilla JavaScript
+- Python 3.12
+- Beautiful Soup, ReportLab, pypdf
+- GitHub Pages and GitHub Actions
 
-**Структура:**
-- `index.html` — сайт и тексты (RU/EN).
-- `make_pdf.py` — скрипт для генерации PDF.
-- `vitalyv_cv_ru.pdf`, `vitalyv_cv_en.pdf` — сгенерированные файлы.
+## Features
 
-**Как собрать PDF:**
-1. Установите зависимости: `pip install -r requirements.txt`
-2. Запустите: `python make_pdf.py`
+- Responsive RU/EN portfolio with persistent language preference
+- Accessible project accordion with keyboard-operable controls
+- Experience, skills, education, and course sections
+- Single-page English and Russian PDF resume generation
+- Repository and Git-history checks for common secrets and sensitive artifacts
+- Automated tests and PDF build validation
 
-**Как открыть сайт локально:**
-Просто откройте файл `index.html` в браузере.
+## Quick Start
 
-**Ссылка:** [danarieel.github.io](https://danarieel.github.io)
+Create and activate a virtual environment:
 
-**Лицензия:** MIT
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
----
+On Windows PowerShell:
 
-## English
-Static site built with HTML, CSS, and vanilla JS, no build step. PDF resume versions are generated via a Python script.
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-**Structure:**
-- `index.html` — site and texts (RU/EN).
-- `make_pdf.py` — PDF generation script.
-- `vitalyv_cv_ru.pdf`, `vitalyv_cv_en.pdf` — generated files.
+Install dependencies:
 
-**How to build PDFs:**
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run: `python make_pdf.py`
+```bash
+python -m pip install -r requirements.txt
+```
 
-**How to open the site locally:**
-Just open `index.html` in your browser.
+Install development checks when contributing:
 
-**Link:** [danarieel.github.io](https://danarieel.github.io)
+```bash
+python -m pip install -r requirements-dev.txt
+```
 
-**License:** MIT
+Generate both PDF resumes:
+
+```bash
+python scripts/make_pdf.py
+```
+
+Run tests and repository security checks:
+
+```bash
+python -m pycodestyle --max-line-length=88 scripts tests
+pip-audit
+python -m unittest discover --start-directory tests --verbose
+python scripts/security_audit.py
+python scripts/security_audit.py --history
+```
+
+Open `index.html` in a browser to view the website.
+
+## Environment
+
+No environment variables are required. The PDF generator requires a system font with Cyrillic support. It checks common DejaVu Sans, Liberation Sans, and Windows Arial locations.
+
+## Security
+
+Do not commit real exports, logs, database dumps, private keys, credentials, or local environment files. The security scanner reports file paths and rule names only; it never prints matched secret values.
+
+The scanner uses heuristic patterns for common GitHub, GitLab, AWS, Slack, Telegram, npm, Stripe, Google, and database credentials, as well as private-key markers. It also flags local credential stores such as `.ssh/`, `.aws/`, `.kube/`, and `.docker/config.json`. These checks reduce risk but do not guarantee detection of every secret format or replace a dedicated secrets-management or DLP system.
+
+The public contact details in the CV are intentional portfolio content. This repository does not implement a general-purpose PII masking library.
+
+The Git-history scan requires a complete local clone. It checks added text lines in reachable commits; historical binary PDF blobs are excluded. Current PDFs are scanned after text extraction. GitHub Actions checks the complete reachable history.
+
+## Deployment
+
+The repository is published with GitHub Pages:
+
+https://danarieel.github.io/
