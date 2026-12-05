@@ -16,7 +16,7 @@
 
 - Адаптивное портфолио RU/EN с сохранением выбранного языка.
 - Разделы опыта, навыков, образования и курсов.
-- Доступный аккордеон проектов с управлением клавиатурой.
+- Доступный аккордеон проектов с управлением клавиатурой и видимыми деталями без JavaScript.
 - Генерация одностраничных PDF-резюме на русском и английском.
 - Проверки Python-кода, браузерные E2E-тесты и аудит доступности.
 - Проверка репозитория и Git-истории на распространённые секреты и чувствительные артефакты.
@@ -42,7 +42,7 @@ danarieel.github.io/
 ├── tests/                     # Python unit- и regression-тесты
 │   └── e2e/                   # Playwright и accessibility-тесты
 ├── .github/workflows/
-│   └── validate.yml           # CI: тесты, аудит и сборка PDF
+│   └── ci.yml                 # CI: pytest, аудит, HTML validation и PDF artifact
 ├── requirements.txt
 ├── requirements-dev.txt
 └── README.md
@@ -50,7 +50,7 @@ danarieel.github.io/
 
 ### Быстрый старт
 
-Требования: Python 3.12, pip. Для браузерных тестов дополнительно нужны Node.js 24 и браузеры Playwright.
+Требования: Python 3.12, pip и системные шрифты для PDF. Для браузерных тестов дополнительно нужны Node.js 24 и браузеры Playwright.
 
 Создать виртуальное окружение и установить зависимости:
 
@@ -84,7 +84,7 @@ Python-тесты, стиль и аудит:
 
 ```bash
 python -m pycodestyle --max-line-length=88 scripts tests
-python -m unittest discover --start-directory tests --verbose
+python -m pytest -q
 python scripts/security_audit.py
 python scripts/security_audit.py --history
 pip-audit
@@ -115,7 +115,7 @@ Playwright автоматически запускает локальный HTTP
 
 ### Конфигурация и окружение
 
-Переменные окружения сайту и генератору PDF не требуются. Генератору PDF нужен системный шрифт с поддержкой кириллицы. Скрипт проверяет распространённые расположения DejaVu Sans, Liberation Sans и Arial в Windows.
+Переменные окружения сайту и генератору PDF не требуются. Для генерации PDF поддерживаются системные шрифты с кириллицей: DejaVu Sans или Liberation Sans на Linux, Arial на Windows. Генерация PDF на macOS не поддерживается.
 
 ### Безопасность
 
@@ -142,6 +142,10 @@ Playwright автоматически запускает локальный HTTP
 5. Если добавляется скриншот, используй только реальный публичный артефакт без секретов, персональных данных и приватного содержимого.
 6. Проверь обе языковые версии, PDF, клавиатурное управление и адаптивные ширины.
 
+### CI
+
+GitHub Actions запускает `python -m pytest -q`, сборку обоих PDF во временный каталог, проверку HTML и сканирование репозитория на push в `main` и для каждого pull request. PDF публикуются как workflow artifact и не коммитятся из CI.
+
 ### Деплой
 
 Сайт публикуется через GitHub Pages: https://danarieel.github.io/
@@ -158,7 +162,7 @@ Playwright автоматически запускает локальный HTTP
 
 - Responsive RU/EN portfolio with persistent language preference.
 - Experience, skills, education, and courses sections.
-- Accessible project accordion with keyboard-operable controls.
+- Accessible project accordion with keyboard-operable controls and visible details without JavaScript.
 - Single-page English and Russian PDF resume generation.
 - Python, browser end-to-end, and accessibility testing.
 - Repository and Git-history checks for common secrets and sensitive artifacts.
@@ -184,7 +188,7 @@ danarieel.github.io/
 ├── tests/                     # Python unit and regression tests
 │   └── e2e/                   # Playwright and accessibility tests
 ├── .github/workflows/
-│   └── validate.yml           # CI: tests, audit, and PDF build
+│   └── ci.yml                 # CI: pytest, security scan, HTML validation, and PDF artifact
 ├── requirements.txt
 ├── requirements-dev.txt
 └── README.md
@@ -192,7 +196,7 @@ danarieel.github.io/
 
 ### Quick start
 
-Requirements: Python 3.12 and pip. Browser tests additionally require Node.js 24 and the Playwright browsers.
+Requirements: Python 3.12, pip, and system fonts for PDF generation. Browser tests additionally require Node.js 24 and the Playwright browsers.
 
 Create a virtual environment and install dependencies:
 
@@ -257,7 +261,7 @@ The Playwright configuration starts a local HTTP server automatically. The suite
 
 ### Configuration and environment
 
-No environment variables are required by the website or PDF generator. The PDF generator requires a system font with Cyrillic support. It checks common DejaVu Sans, Liberation Sans, and Windows Arial locations.
+No environment variables are required by the website or PDF generator. PDF generation supports system fonts with Cyrillic glyphs: DejaVu Sans or Liberation Sans on Linux, and Arial on Windows. PDF generation is not supported on macOS.
 
 ### Security
 
@@ -283,6 +287,10 @@ Project details expand in place and explain the problem, purpose, architecture o
 4. Preserve native buttons, `aria-expanded`, `aria-controls`, `aria-hidden` and `inert` on collapsed panels.
 5. Add screenshots only when they are real public artifacts with no secrets, personal data or private content.
 6. Validate both languages, PDF generation, keyboard interaction and responsive viewport widths.
+
+### CI
+
+GitHub Actions runs `python -m pytest -q`, builds both PDFs in a temporary directory, validates HTML, and scans the repository on pushes to `main` and pull requests. PDFs are uploaded as workflow artifacts and are not committed by CI.
 
 ### Deployment
 
