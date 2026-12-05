@@ -68,7 +68,7 @@ class PortfolioHtmlTests(unittest.TestCase):
     def test_external_new_tab_links_are_protected(self) -> None:
         for anchor in self.soup.select('a[target="_blank"]'):
             rel = set(anchor.get("rel", []))
-            self.assertIn("noopener", rel)
+            self.assertTrue({"noopener", "noreferrer"}.issubset(rel))
 
     def test_translations_are_non_empty_and_do_not_wrap_markup(self) -> None:
         for element in self.soup.select("[data-ru]"):
@@ -139,10 +139,27 @@ class PortfolioHtmlTests(unittest.TestCase):
         self.assertIsNotNone(social_title)
         self.assertEqual(social_title.get("content"), document_title)
 
-    def test_new_tab_links_use_safe_rel_attributes(self) -> None:
-        for anchor in self.soup.select('a[target="_blank"]'):
-            rel = set(anchor.get("rel", []))
-            self.assertTrue({"noopener", "noreferrer"}.issubset(rel))
+    def test_language_switcher_uses_navigation_landmark(self) -> None:
+        navigation = self.soup.select_one('nav.lang[aria-label="Language"]')
+        self.assertIsNotNone(navigation)
+        self.assertEqual(
+            {button.get("data-l") for button in navigation.select("button")},
+            {"en", "ru"},
+        )
+
+    def test_links_have_non_empty_accessible_names(self) -> None:
+        for anchor in self.soup.select("a[href]"):
+            accessible_name = (
+                anchor.get("aria-label")
+                or anchor.get_text(" ", strip=True)
+            )
+            self.assertTrue(accessible_name, f"Empty link: {anchor}")
+
+    def test_links_use_only_safe_explicit_schemes(self) -> None:
+        allowed_schemes = {"", "http", "https", "mailto", "tel"}
+        for anchor in self.soup.select("a[href]"):
+            scheme = urlsplit(anchor["href"].strip()).scheme.lower()
+            self.assertIn(scheme, allowed_schemes, anchor["href"])
 
 
 if __name__ == "__main__":
