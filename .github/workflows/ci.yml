@@ -97,7 +97,7 @@ jobs:
         run: "$PORTFOLIO_VENV/bin/python" -m pycodestyle --max-line-length=88 scripts tests
 
       - name: Audit Python dependencies
-        run: "$PORTFOLIO_VENV/bin/python" -m pip_audit
+        run: "$PORTFOLIO_VENV/bin/pip-audit"
 
       - name: Scan repository and Git history
         run: "$PORTFOLIO_VENV/bin/python" scripts/security_audit.py --history
