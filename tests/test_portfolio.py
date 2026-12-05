@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "index.html"
-EXPECTED_ROLE = "L2 Support → Infrastructure / AI Ops"
+EXPECTED_ROLE = "L1–L2 Support → Linux & Infrastructure → Automation"
 
 
 class PortfolioHtmlTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class PortfolioHtmlTests(unittest.TestCase):
 
     def test_page_metadata_matches_role_positioning(self) -> None:
         self.assertIn(
-            "L2 Support → Infrastructure / AI Ops",
+            "L2 Support → Linux & Infrastructure",
             self.soup.title.get_text(),
         )
         self.assertIsNotNone(self.soup.select_one('meta[name="theme-color"]'))
@@ -47,7 +47,11 @@ class PortfolioHtmlTests(unittest.TestCase):
 
     def test_all_project_cards_have_accessible_toggle_controls(self) -> None:
         cards = self.soup.select("article.project-card")
-        self.assertEqual(len(cards), 6)
+        self.assertEqual(len(cards), 7)
+        self.assertEqual(
+            [card.get('data-project') for card in cards],
+            ['infra-lab', 'orkestra', 'chat2ctx', 'job-hunter', 'lorequest', 'hh-rtf2pdf', 'site'],
+        )
 
         for card in cards:
             toggle = card.select_one("button.project-toggle")
@@ -65,6 +69,29 @@ class PortfolioHtmlTests(unittest.TestCase):
             self.assertEqual(toggle.get("aria-controls"), details.get("id"))
             self.assertEqual(details.get("aria-hidden"), "true")
             self.assertIn("inert", details.attrs)
+
+    def test_self_study_is_not_listed_as_employment(self) -> None:
+        experience = self.soup.find(
+            "section",
+            lambda section: section.find("h2")
+            and section.find("h2").get_text(strip=True) == "Experience",
+        )
+        self.assertIsNotNone(experience)
+        self.assertIsNone(experience.find(string=re.compile("Self-Study|Самообразование")))
+        courses = self.soup.find(
+            "section",
+            lambda section: section.find("h2")
+            and section.find("h2").get_text(strip=True) == "Courses",
+        )
+        self.assertIsNotNone(courses)
+        self.assertIsNotNone(courses.find(string=re.compile("Self-study labs|Самостоятельная практика")))
+
+    def test_ai_ops_is_not_claimed_as_commercial_positioning(self) -> None:
+        role = self.soup.select_one("header.hero .role")
+        profile = self.soup.select_one(".profile")
+        self.assertNotIn("AI Ops", role.get_text(" ", strip=True))
+        self.assertIn("personal project work", profile.get_text(" ", strip=True))
+        self.assertIn("личные практические проекты", profile.get("data-ru", ""))
 
     def test_all_local_links_resolve(self) -> None:
         for anchor in self.soup.select("a[href]"):
