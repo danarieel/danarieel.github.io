@@ -22,6 +22,11 @@ class PortfolioHtmlTests(unittest.TestCase):
         cls.html = HTML_PATH.read_text(encoding="utf-8")
         cls.soup = BeautifulSoup(cls.html, "html.parser")
 
+    def test_main_landmark_is_programmatically_focusable(self) -> None:
+        main = self.soup.select_one("main#main-content")
+        self.assertIsNotNone(main)
+        self.assertEqual(main.get("tabindex"), "-1")
+
     def test_document_has_main_landmark_and_skip_link(self) -> None:
         main = self.soup.select("main#main-content")
         skip_link = self.soup.select_one('a.skip-link[href="#main-content"]')

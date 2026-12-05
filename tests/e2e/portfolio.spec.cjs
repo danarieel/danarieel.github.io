@@ -87,6 +87,18 @@ test.describe("project accordion", () => {
   });
 });
 
+test("skip link moves keyboard focus to the main landmark", async ({ page }) => {
+  await page.goto("/");
+  const skipLink = page.locator("a.skip-link");
+
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  await expect(page.locator("main#main-content")).toBeFocused();
+  await expect(page).toHaveURL(/#main-content$/);
+});
+
 test("does not introduce horizontal overflow on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
