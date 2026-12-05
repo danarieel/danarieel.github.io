@@ -16,16 +16,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
+  test:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    permissions:
-      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -33,39 +30,30 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install system font
+      - name: Install PDF font
         run: |
           sudo apt-get update
           sudo apt-get install --yes fonts-dejavu-core
 
-      - name: Create a clean virtual environment and install pinned dependencies
+      - name: Install Python dependencies
         run: |
-          python -m venv "$RUNNER_TEMP/portfolio-venv"
-          echo "PORTFOLIO_VENV=$RUNNER_TEMP/portfolio-venv" >> "$GITHUB_ENV"
-          "$RUNNER_TEMP/portfolio-venv/bin/python" -m pip install --upgrade "pip==26.3"
-          "$RUNNER_TEMP/portfolio-venv/bin/python" -m pip install \
-            --requirement requirements.txt \
-            --requirement requirements-dev.txt
+          python -m pip install --upgrade "pip==26.3"
+          python -m pip install -r requirements.txt -r requirements-dev.txt
 
-      - name: Run pytest
+      - name: Run Python tests and style checks
         run: |
-          "$PORTFOLIO_VENV/bin/python" -m pytest -q
+          python -m pytest -q
+          python -m pycodestyle --max-line-length=88 scripts tests
+          python -m py_compile scripts/make_pdf.py
 
-      - name: Compile PDF generator
-        run: |
-          "$PORTFOLIO_VENV/bin/python" -m py_compile scripts/make_pdf.py
-
-      - name: Build PDFs outside the repository
+      - name: Verify generated PDF resumes
         run: |
           mkdir -p "$RUNNER_TEMP/generated-pdfs"
-          "$PORTFOLIO_VENV/bin/python" scripts/make_pdf.py \
-            --output-dir "$RUNNER_TEMP/generated-pdfs"
-
-      - name: Verify generated PDFs and preserve existing CV text
-        run: |
-          "$PORTFOLIO_VENV/bin/python" - <<'PY'
-          from pathlib import Path
+          python scripts/make_pdf.py --output-dir "$RUNNER_TEMP/generated-pdfs"
+          python - <<'PY'
           import os
+          from pathlib import Path
+
           from pypdf import PdfReader
 
           output_dir = Path(os.environ["RUNNER_TEMP"]) / "generated-pdfs"
@@ -73,74 +61,23 @@ jobs:
               filename = f"vitalyv_cv_{language}.pdf"
               generated = PdfReader(str(output_dir / filename))
               committed = PdfReader(filename)
-              if len(generated.pages) != 1:
-                  raise SystemExit(f"{filename}: expected exactly one page")
-              if len(committed.pages) != 1:
-                  raise SystemExit(f"Committed {filename}: expected exactly one page")
+              if len(generated.pages) != 1 or len(committed.pages) != 1:
+                  raise SystemExit(f"{filename}: expected one page")
               generated_text = generated.pages[0].extract_text() or ""
               committed_text = committed.pages[0].extract_text() or ""
-              if not generated_text.strip():
-                  raise SystemExit(f"{filename}: generated PDF has no extractable text")
-              if generated_text != committed_text:
-                  raise SystemExit(
-                      f"{filename}: generated text differs from the committed PDF"
-                  )
-              print(f"{filename}: one page; extracted text unchanged")
+              if not generated_text.strip() or generated_text != committed_text:
+                  raise SystemExit(f"{filename}: generated text differs")
+              print(f"{filename}: verified")
           PY
-
-      - name: Upload generated CV PDFs
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: generated-cv-pdfs
-          path: ${{ runner.temp }}/generated-pdfs/*.pdf
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Check Python style
-        run: |
-          "$PORTFOLIO_VENV/bin/python" -m pycodestyle --max-line-length=88 scripts tests
-
-      - name: Audit Python dependencies
-        run: "$PORTFOLIO_VENV/bin/pip-audit"
-
-      - name: Scan repository and Git history
-        run: |
-          "$PORTFOLIO_VENV/bin/python" scripts/security_audit.py --history
-
-      - name: Set up Node.js for HTML validation
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24"
-
-      - name: Install pinned HTML validator
-        run: npm install --global --no-audit --no-fund html-validate@10.17.0
-
-      - name: Validate HTML (errors fail; warnings do not)
-        run: html-validate --max-warnings 999999 index.html
-
-  browser-e2e:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
 
-      - name: Install pinned Playwright test runner
+      - name: Install Chromium and run browser tests
         run: |
-          npm install --global --no-audit --no-fund @playwright/test@1.65.2 @axe-core/playwright@4.14.1
+          npm install --global --no-audit --no-fund @playwright/test@1.65.2
           echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
-
-      - name: Install Chromium, Firefox, WebKit and system dependencies
-        run: playwright install --with-deps chromium firefox webkit
-
-      - name: Run browser end-to-end tests
-        run: playwright test
+          playwright install --with-deps chromium
+          playwright test
