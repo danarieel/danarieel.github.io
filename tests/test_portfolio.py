@@ -54,6 +54,13 @@ class PortfolioHtmlTests(unittest.TestCase):
             details = card.select_one(".details")
             self.assertIsNotNone(toggle)
             self.assertIsNotNone(details)
+            self.assertEqual(
+                toggle.get("aria-labelledby", "").split(),
+                [
+                    f"project-name-{card.get('data-project')}",
+                    f"project-toggle-label-{card.get('data-project')}",
+                ],
+            )
             self.assertEqual(toggle.get("aria-expanded"), "false")
             self.assertEqual(toggle.get("aria-controls"), details.get("id"))
             self.assertEqual(details.get("aria-hidden"), "true")

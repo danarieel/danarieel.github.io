@@ -48,12 +48,23 @@ test.describe("project accordion", () => {
     await page.goto("/");
   });
 
+  test("gives each project toggle a project-specific accessible name", async ({ page }) => {
+    await expect(page.getByRole("button", { name: "orkestra Details" }))
+      .toBeVisible();
+
+    await page.getByRole("navigation", { name: "Language" })
+      .getByRole("button", { name: "RU" }).click();
+
+    await expect(page.getByRole("button", { name: "orkestra Подробнее" }))
+      .toBeVisible();
+  });
+
   test("opens one project and closes the previously expanded project", async ({ page }) => {
     const cards = page.locator("article.project-card");
     const first = cards.nth(0);
     const second = cards.nth(1);
-    const firstToggle = first.getByRole("button", { name: "Details" });
-    const secondToggle = second.getByRole("button", { name: "Details" });
+    const firstToggle = first.locator("button.project-toggle");
+    const secondToggle = second.locator("button.project-toggle");
     const firstDetails = first.locator(".details");
     const secondDetails = second.locator(".details");
 
@@ -76,7 +87,7 @@ test.describe("project accordion", () => {
 
   test("supports keyboard activation", async ({ page }) => {
     const toggle = page.locator("article.project-card")
-      .first().getByRole("button", { name: "Details" });
+      .first().locator("button.project-toggle");
 
     await toggle.focus();
     await page.keyboard.press("Enter");
