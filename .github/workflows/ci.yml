@@ -80,4 +80,5 @@ jobs:
           npm install --global --no-audit --no-fund @playwright/test@1.65.2
           echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
           playwright install --with-deps chromium
+          export NODE_PATH="$(npm root --global)"
           playwright test
