@@ -70,6 +70,8 @@ No environment variables are required. The PDF generator requires a system font 
 
 Do not commit real exports, logs, database dumps, private keys, credentials, or local environment files. The security scanner reports file paths and rule names only; it never prints matched secret values.
 
+The scanner uses heuristic patterns for common GitHub, GitLab, AWS, Slack, Telegram, npm, Stripe, Google, and database credentials, as well as private-key markers. It also flags local credential stores such as `.ssh/`, `.aws/`, `.kube/`, and `.docker/config.json`. These checks reduce risk but do not guarantee detection of every secret format or replace a dedicated secrets-management or DLP system.
+
 The public contact details in the CV are intentional portfolio content. This repository does not implement a general-purpose PII masking library.
 
 The Git-history scan requires a complete local clone. It checks added text lines in reachable commits; historical binary PDF blobs are excluded. Current PDFs are scanned after text extraction. GitHub Actions checks the complete reachable history.
