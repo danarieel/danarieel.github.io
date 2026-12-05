@@ -56,11 +56,27 @@ class SecretRule:
 SECRET_RULES: Final[tuple[SecretRule, ...]] = (
     SecretRule(
         "private-key",
-        re.compile(r"-{5}BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-{5}"),
+        re.compile(r"-{5}BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-{5}"),
     ),
     SecretRule(
         "github-token",
         re.compile(r"\bgh" + r"[pousr]_[A-Za-z0-9_]{20,}\b"),
+    ),
+    SecretRule(
+        "github-fine-grained-token",
+        re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
+    ),
+    SecretRule(
+        "gitlab-token",
+        re.compile(r"\bglpat-[A-Za-z0-9_-]{20,}\b"),
+    ),
+    SecretRule(
+        "npm-token",
+        re.compile(r"\bnpm_[A-Za-z0-9]{36}\b"),
+    ),
+    SecretRule(
+        "stripe-secret-key",
+        re.compile(r"\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{20,}\b"),
     ),
     SecretRule(
         "aws-access-key",
@@ -85,7 +101,7 @@ SECRET_RULES: Final[tuple[SecretRule, ...]] = (
         "generic-credential-assignment",
         re.compile(
             r"""(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|"""
-            r"""password|secret|token)\s*[:=]\s*["'][^"'\r\n]{12,}["']"""
+            r"""password|secret|token)\s*[:=]\s*(?:["'][^"'\r\n]{12,}["']|[A-Za-z0-9_./+=-]{20,})(?![A-Za-z0-9_./+=-])"""
         ),
     ),
     SecretRule(

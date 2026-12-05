@@ -58,6 +58,30 @@ class SecurityAuditTests(unittest.TestCase):
         self.assertTrue(_is_sensitive_path(Path("chatgpt-export.json")))
         self.assertFalse(_is_sensitive_path(Path("site-config.json")))
 
+    def test_github_fine_grained_token_is_detected(self) -> None:
+        token = "github" + "_pat_" + ("X" * 24)
+        self.assertIn("github-fine-grained-token", scan_text(token))
+
+    def test_gitlab_token_is_detected(self) -> None:
+        token = "glpat" + "-" + ("X" * 24)
+        self.assertIn("gitlab-token", scan_text(token))
+
+    def test_npm_token_is_detected(self) -> None:
+        token = "npm" + "_" + ("X" * 36)
+        self.assertIn("npm-token", scan_text(token))
+
+    def test_stripe_secret_key_is_detected(self) -> None:
+        token = "sk" + "_live_" + ("X" * 24)
+        self.assertIn("stripe-secret-key", scan_text(token))
+
+    def test_unquoted_credential_assignment_is_detected(self) -> None:
+        assignment = "password=" + ("P" * 24)
+        self.assertIn("generic-credential-assignment", scan_text(assignment))
+
+    def test_encrypted_private_key_marker_is_detected(self) -> None:
+        marker = "-" * 5 + "BEGIN " + "ENCRYPTED " + "PRIVATE KEY" + "-" * 5
+        self.assertIn("private-key", scan_text(marker))
+
 
 if __name__ == "__main__":
     unittest.main()
