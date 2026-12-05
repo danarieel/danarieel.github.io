@@ -42,6 +42,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/portfolio-venv"
           echo "PORTFOLIO_VENV=$RUNNER_TEMP/portfolio-venv" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/portfolio-venv/bin/python" -m pip install --upgrade "pip==26.3"
           "$RUNNER_TEMP/portfolio-venv/bin/python" -m pip install \
             --requirement requirements.txt \
             --requirement requirements-dev.txt
