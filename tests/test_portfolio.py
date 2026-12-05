@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "index.html"
-EXPECTED_ROLE = "L1–L2 Support → Linux & Infrastructure → Automation"
+EXPECTED_ROLE = "L1–L2 Support · Infrastructure & Automation"
 
 
 class PortfolioHtmlTests(unittest.TestCase):
@@ -34,9 +34,9 @@ class PortfolioHtmlTests(unittest.TestCase):
         self.assertIsNotNone(skip_link)
 
     def test_page_metadata_matches_role_positioning(self) -> None:
-        self.assertIn(
-            "L2 Support → Linux & Infrastructure",
-            self.soup.title.get_text(),
+        self.assertEqual(
+            self.soup.title.get_text(strip=True),
+            "Vitaly Vasilchenko — CV",
         )
         self.assertIsNotNone(self.soup.select_one('meta[name="theme-color"]'))
 
