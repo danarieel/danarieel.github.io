@@ -104,6 +104,46 @@ class PortfolioHtmlTests(unittest.TestCase):
     def test_reduced_motion_support_is_present(self) -> None:
         self.assertIn("prefers-reduced-motion: reduce", self.html)
 
+    def test_document_ids_are_unique(self) -> None:
+        identifiers = [element["id"] for element in self.soup.select("[id]")]
+        self.assertEqual(
+            len(identifiers),
+            len(set(identifiers)),
+            "Duplicate HTML id attributes make fragment and ARIA references ambiguous.",
+        )
+
+    def test_same_page_fragment_links_resolve(self) -> None:
+        for anchor in self.soup.select("a[href]"):
+            parsed = urlsplit(anchor["href"].strip())
+            if parsed.scheme or parsed.netloc or parsed.path or not parsed.fragment:
+                continue
+            self.assertIsNotNone(
+                self.soup.find(id=parsed.fragment),
+                f"Broken same-page fragment: #{parsed.fragment}",
+            )
+
+    def test_buttons_have_accessible_names(self) -> None:
+        for button in self.soup.select("button"):
+            accessible_name = (
+                button.get("aria-label")
+                or button.get_text(" ", strip=True)
+            )
+            self.assertTrue(
+                accessible_name,
+                f"Button has no accessible name: {button}",
+            )
+
+    def test_opengraph_title_matches_document_title(self) -> None:
+        document_title = self.soup.title.get_text(" ", strip=True)
+        social_title = self.soup.select_one('meta[property="og:title"]')
+        self.assertIsNotNone(social_title)
+        self.assertEqual(social_title.get("content"), document_title)
+
+    def test_new_tab_links_use_safe_rel_attributes(self) -> None:
+        for anchor in self.soup.select('a[target="_blank"]'):
+            rel = set(anchor.get("rel", []))
+            self.assertTrue({"noopener", "noreferrer"}.issubset(rel))
+
 
 if __name__ == "__main__":
     unittest.main()
