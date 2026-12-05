@@ -46,6 +46,7 @@
   .role { margin-top: 14px; font-size: 17px; color: var(--dim); }
   .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; }
   section { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 32px 0; border-top: 1px solid var(--line); }
+  section > * { min-width: 0; }
   h2 { font: 500 12px/1.6 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ac); padding-top: 3px; }
   .profile { max-width: 66ch; white-space: pre-line; }
   .job + .job { margin-top: 32px; }
@@ -58,8 +59,9 @@
   .job li::before { content: '–'; position: absolute; left: 0; color: var(--dim); }
 
   /* --- Projects: accordion + blur --- */
-  .projects-grid { display: grid; gap: 14px; }
+  .projects-grid { display: grid; gap: 14px; min-width: 0; }
   .project-card {
+    min-width: 0; overflow-wrap: anywhere;
     border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px;
     transition: filter .35s ease, opacity .35s ease, transform .35s ease, border-color .25s ease, background .25s ease;
     position: relative;
