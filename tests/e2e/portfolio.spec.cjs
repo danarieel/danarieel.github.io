@@ -110,14 +110,20 @@ test("skip link moves keyboard focus to the main landmark", async ({ page }) => 
   await expect(page).toHaveURL(/#main-content$/);
 });
 
-test("does not introduce horizontal overflow on mobile", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
+test("does not introduce horizontal overflow at common viewport widths", async ({ page }) => {
   await page.goto("/");
 
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    content: document.documentElement.scrollWidth,
-  }));
+  for (const width of [320, 360, 375, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
 
-  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+
+    expect(
+      dimensions.content,
+      `Unexpected horizontal overflow at ${width}px: ${dimensions.content}px content in ${dimensions.viewport}px viewport`,
+    ).toBeLessThanOrEqual(dimensions.viewport);
+  }
 });
