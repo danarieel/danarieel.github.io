@@ -10,7 +10,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -58,6 +58,18 @@ jobs:
                   raise SystemExit(f"{filename} must contain exactly one page, got {pages}")
               print(f"{filename}: {pages} page, {path.stat().st_size} bytes")
           PY
+
+      - name: Commit refreshed CV PDFs to the working branch
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/fix/')
+        run: |
+          if git diff --quiet -- vitalyv_cv_en.pdf vitalyv_cv_ru.pdf; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vitalyv_cv_en.pdf vitalyv_cv_ru.pdf
+          git commit -m "chore: rebuild CV PDFs"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Upload generated CV PDFs
         uses: actions/upload-artifact@v4
