@@ -53,3 +53,9 @@ notes.txt
 id_dsa
 id_ecdsa
 id_ed25519_sk
+
+# Browser end-to-end test artifacts
+node_modules/
+playwright-report/
+test-results/
+playwright/.cache/
