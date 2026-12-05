@@ -116,14 +116,29 @@ test("does not introduce horizontal overflow at common viewport widths", async (
   for (const width of [320, 360, 375, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
 
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      content: document.documentElement.scrollWidth,
-    }));
+    const dimensions = await page.evaluate(() => {
+      const viewport = document.documentElement.clientWidth;
+      const content = document.documentElement.scrollWidth;
+      const offenders = Array.from(document.querySelectorAll("body *"))
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            tag: element.tagName.toLowerCase(),
+            id: element.id,
+            className: typeof element.className === "string" ? element.className : "",
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+          };
+        })
+        .filter((element) => element.right > viewport + 1 && element.left < viewport)
+        .slice(0, 8);
+      return { viewport, content, offenders };
+    });
 
     expect(
       dimensions.content,
-      `Unexpected horizontal overflow at ${width}px: ${dimensions.content}px content in ${dimensions.viewport}px viewport`,
+      `Unexpected horizontal overflow at ${width}px: ${dimensions.content}px content in ${dimensions.viewport}px viewport. Offenders: ${JSON.stringify(dimensions.offenders)}`,
     ).toBeLessThanOrEqual(dimensions.viewport);
   }
 });
