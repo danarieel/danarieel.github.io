@@ -1,12 +1,10 @@
 # danarieel.github.io
 
-[English](#english) | [Русский](#русский)
-
-A bilingual personal portfolio and CV built with HTML, CSS, and vanilla JavaScript, including generated Russian and English PDF resumes.
-
----
+[EN](#english) | [RU](#русский)
 
 ## English
+
+A bilingual personal portfolio and CV built with HTML, CSS, and vanilla JavaScript, including generated Russian and English PDF resumes.
 
 ### Description
 
@@ -149,6 +147,8 @@ GitHub Actions runs `python -m pytest -q`, builds both PDFs in a temporary direc
 ### Deployment
 
 The website is published with GitHub Pages: https://danarieel.github.io/
+
+---
 
 ## Русский
 
@@ -293,5 +293,3 @@ GitHub Actions запускает `python -m pytest -q`, сборку обоих
 ### Деплой
 
 Сайт публикуется через GitHub Pages: https://danarieel.github.io/
-
----
