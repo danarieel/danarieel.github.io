@@ -41,3 +41,15 @@ dist/
 .DS_Store
 Thumbs.db
 notes.txt
+
+# Local credential stores
+.ssh/
+.aws/
+.kube/
+.docker/config.json
+.netrc
+.npmrc
+.pypirc
+id_dsa
+id_ecdsa
+id_ed25519_sk

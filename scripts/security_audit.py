@@ -37,7 +37,29 @@ SENSITIVE_SUFFIXES: Final[frozenset[str]] = frozenset(
     }
 )
 SENSITIVE_DIRECTORY_NAMES: Final[frozenset[str]] = frozenset(
-    {"dumps", "exports", "backups", "private", "credentials"}
+    {
+        "dumps",
+        "exports",
+        "backups",
+        "private",
+        "credentials",
+        ".ssh",
+        ".aws",
+        ".kube",
+        ".docker",
+    }
+)
+SENSITIVE_FILE_NAMES: Final[frozenset[str]] = frozenset(
+    {
+        ".netrc",
+        ".npmrc",
+        ".pypirc",
+        "id_rsa",
+        "id_dsa",
+        "id_ecdsa",
+        "id_ed25519",
+        "id_ed25519_sk",
+    }
 )
 SENSITIVE_EXPORT_NAME: Final[re.Pattern[str]] = re.compile(
     r"(?i)(?:chatgpt|claude|grok|conversation|messages|dump|export|backup)"
@@ -169,6 +191,9 @@ def _is_sensitive_path(relative_path: Path) -> bool:
         relative_path.name.startswith(".env.")
         and relative_path.name != ".env.example"
     ):
+        return True
+
+    if relative_path.name.lower() in SENSITIVE_FILE_NAMES:
         return True
 
     if relative_path.suffix.lower() in SENSITIVE_SUFFIXES:

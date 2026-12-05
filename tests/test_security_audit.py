@@ -50,6 +50,11 @@ class SecurityAuditTests(unittest.TestCase):
         self.assertTrue(_is_sensitive_path(Path("keys/signing.pem")))
         self.assertTrue(_is_sensitive_path(Path("chatgpt-export.zip")))
         self.assertTrue(_is_sensitive_path(Path("conversation-export.txt")))
+        self.assertTrue(_is_sensitive_path(Path(".ssh/id_ed25519")))
+        self.assertTrue(_is_sensitive_path(Path(".aws/credentials")))
+        self.assertTrue(_is_sensitive_path(Path(".docker/config.json")))
+        self.assertTrue(_is_sensitive_path(Path(".netrc")))
+        self.assertTrue(_is_sensitive_path(Path(".pypirc")))
 
     def test_env_example_template_is_allowed(self) -> None:
         self.assertFalse(_is_sensitive_path(Path(".env.example")))
