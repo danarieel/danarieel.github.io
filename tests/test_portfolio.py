@@ -79,21 +79,23 @@ class PortfolioHtmlTests(unittest.TestCase):
             self.assertIn("inert", details.attrs)
 
     def test_self_study_is_not_listed_as_employment(self) -> None:
-        experience = self.soup.find(
-            "section",
-            lambda section: section.find("h2")
-            and section.find("h2").get_text(strip=True) == "Experience",
+        sections = self.soup.select("section")
+        experience = next(
+            section
+            for section in sections
+            if section.find("h2")
+            and section.find("h2").get_text(strip=True) == "Experience"
         )
-        self.assertIsNotNone(experience)
         self.assertIsNone(
             experience.find(string=re.compile("Self-Study|Самообразование"))
         )
-        courses = self.soup.find(
-            "section",
-            lambda section: section.find("h2")
-            and section.find("h2").get_text(strip=True) == "Courses",
+
+        courses = next(
+            section
+            for section in sections
+            if section.find("h2")
+            and section.find("h2").get_text(strip=True) == "Courses"
         )
-        self.assertIsNotNone(courses)
         self.assertIsNotNone(
             courses.find(
                 string=re.compile("Self-study labs|Самостоятельная практика")
