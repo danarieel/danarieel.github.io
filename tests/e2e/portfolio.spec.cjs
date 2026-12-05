@@ -68,6 +68,9 @@ test.describe("project accordion", () => {
     const firstDetails = first.locator(".details");
     const secondDetails = second.locator(".details");
 
+    await expect(firstToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(firstDetails).toHaveAttribute("aria-hidden", "true");
+    await expect(firstDetails).toHaveAttribute("inert", "");
     await firstToggle.click();
     await expect(firstToggle).toHaveAttribute("aria-expanded", "true");
     await expect(firstDetails).toHaveAttribute("aria-hidden", "false");
@@ -92,9 +95,25 @@ test.describe("project accordion", () => {
     await toggle.focus();
     await page.keyboard.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(toggle).toHaveText("Hide details");
 
     await page.keyboard.press("Space");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveText("Details");
+  });
+
+  test("keeps project details visible when JavaScript is disabled", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/");
+
+    const card = page.locator("article.project-card").first();
+    await expect(page.locator("html")).not.toHaveClass(/js/);
+    await expect(card.locator(".details")).toBeVisible();
+    await expect(card.locator(".details li").first()).toBeVisible();
+    await expect(card.locator(".project-toggle")).toBeHidden();
+
+    await context.close();
   });
 });
 
