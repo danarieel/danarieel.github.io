@@ -1,16 +1,16 @@
 # danarieel.github.io
 
-[EN](#english) | [RU](#русский)
+[EN](#english) | [RU](#russian)
 
-## English
+<a id="english"></a>
 
 A bilingual personal portfolio and CV built with HTML, CSS, and vanilla JavaScript, including generated Russian and English PDF resumes.
 
-### Description
+## Description
 
 `danarieel.github.io` is a personal portfolio and CV website. Content is available in Russian and English, and the selected language persists between visits. Both PDF resumes are generated from the same HTML source, avoiding separate copies of the CV content.
 
-### Features
+## Features
 
 - Responsive RU/EN portfolio with persistent language preference.
 - Experience, skills, education, and courses sections.
@@ -19,7 +19,7 @@ A bilingual personal portfolio and CV built with HTML, CSS, and vanilla JavaScri
 - Python, browser end-to-end, and accessibility testing.
 - Repository and Git-history checks for common secrets and sensitive artifacts.
 
-### Stack
+## Stack
 
 | Component | Technologies |
 |---|---|
@@ -29,7 +29,7 @@ A bilingual personal portfolio and CV built with HTML, CSS, and vanilla JavaScri
 | CI/CD | GitHub Actions |
 | Deployment | GitHub Pages |
 
-### Project structure
+## Project structure
 
 ```text
 danarieel.github.io/
@@ -46,7 +46,7 @@ danarieel.github.io/
 └── README.md
 ```
 
-### Quick start
+## Quick start
 
 Requirements: Python 3.12, pip, and system fonts for PDF generation. Browser tests additionally require Node.js 24 and the Playwright browsers.
 
@@ -76,7 +76,7 @@ python scripts/make_pdf.py
 
 Open `index.html` directly in a browser to view the website without a local server.
 
-### Validation
+## Validation
 
 Run Python tests, style checks, and the security audit:
 
@@ -111,11 +111,11 @@ playwright test
 
 The Playwright configuration starts a local HTTP server automatically. The suite covers Chromium, Firefox, and WebKit, RU/EN switching and language persistence, project accordion behavior, keyboard navigation, viewport widths from 320 to 1440 px, and axe-core accessibility checks in both languages.
 
-### Configuration and environment
+## Configuration and environment
 
 No environment variables are required by the website or PDF generator. PDF generation supports system fonts with Cyrillic glyphs: DejaVu Sans or Liberation Sans on Linux, and Arial on Windows. PDF generation is not supported on macOS.
 
-### Security
+## Security
 
 - Do not commit real exports, logs, database dumps, private keys, credentials, or local environment files.
 - The scanner uses heuristic patterns for common tokens and keys and checks local credential stores. It reduces risk but cannot guarantee detection of every secret.
@@ -125,13 +125,13 @@ No environment variables are required by the website or PDF generator. PDF gener
 
 Review changes and Git history before publishing. Automated scanning is not a substitute for manual review.
 
-### Content structure
+## Content structure
 
 `index.html` is the single source of truth for website content and PDF resumes. Main sections cover profile, projects, professional experience, skills, education and courses. Linux and infrastructure self-study is listed separately from employment history.
 
 Project details expand in place and explain the problem, purpose, architecture or workflow, implementation, engineering decisions and limitations. Priority order: `infra-lab`, `orkestra`, `chat2ctx`, `job-hunter`, `lorequest`, `hh-rtf2pdf`, followed by the portfolio itself. `job-hunter` is described only at a sanitized public level, without private configuration or internal data.
 
-### Project updates
+## Project updates
 
 1. Review public project documentation and code; do not invent outcomes, production metrics or screenshots.
 2. Update the short summary and expandable project details in `index.html`.
@@ -140,23 +140,25 @@ Project details expand in place and explain the problem, purpose, architecture o
 5. Add screenshots only when they are real public artifacts with no secrets, personal data or private content.
 6. Validate both languages, PDF generation, keyboard interaction and responsive viewport widths.
 
-### CI
+## CI
 
 GitHub Actions runs `python -m pytest -q`, builds both PDFs in a temporary directory, validates HTML, and scans the repository on pushes to `main` and pull requests. PDFs are uploaded as workflow artifacts and are not committed by CI.
 
-### Deployment
+## Deployment
 
 The website is published with GitHub Pages: https://danarieel.github.io/
 
 ---
 
-## Русский
+---
 
-### Описание
+<a id="russian"></a>
+
+## Описание
 
 `danarieel.github.io` — персональный сайт-портфолио и резюме. Контент доступен на русском и английском языках, выбор языка сохраняется между посещениями. PDF-версии резюме генерируются из того же HTML-источника, поэтому содержание сайта и документов не приходится поддерживать отдельно.
 
-### Возможности
+## Возможности
 
 - Адаптивное портфолио RU/EN с сохранением выбранного языка.
 - Разделы опыта, навыков, образования и курсов.
@@ -165,7 +167,7 @@ The website is published with GitHub Pages: https://danarieel.github.io/
 - Проверки Python-кода, браузерные E2E-тесты и аудит доступности.
 - Проверка репозитория и Git-истории на распространённые секреты и чувствительные артефакты.
 
-### Стек
+## Стек
 
 | Компонент | Технологии |
 |---|---|
@@ -175,7 +177,7 @@ The website is published with GitHub Pages: https://danarieel.github.io/
 | CI/CD | GitHub Actions |
 | Деплой | GitHub Pages |
 
-### Структура проекта
+## Структура проекта
 
 ```text
 danarieel.github.io/
@@ -192,7 +194,7 @@ danarieel.github.io/
 └── README.md
 ```
 
-### Быстрый старт
+## Быстрый старт
 
 Требования: Python 3.12, pip и системные шрифты для PDF. Для браузерных тестов дополнительно нужны Node.js 24 и браузеры Playwright.
 
@@ -222,7 +224,7 @@ python scripts/make_pdf.py
 
 Открыть `index.html` напрямую в браузере можно без локального сервера.
 
-### Проверки
+## Проверки
 
 Python-тесты, стиль и аудит:
 
@@ -257,11 +259,11 @@ playwright test
 
 Playwright автоматически запускает локальный HTTP-сервер. Набор проверяет Chromium, Firefox и WebKit, переключение RU/EN и сохранение языка, аккордеон проектов, клавиатурную навигацию, ширины экранов от 320 до 1440 px и доступность через axe-core на обоих языках.
 
-### Конфигурация и окружение
+## Конфигурация и окружение
 
 Переменные окружения сайту и генератору PDF не требуются. Для генерации PDF поддерживаются системные шрифты с кириллицей: DejaVu Sans или Liberation Sans на Linux, Arial на Windows. Генерация PDF на macOS не поддерживается.
 
-### Безопасность
+## Безопасность
 
 - Не коммитить реальные экспорты, логи, дампы, приватные ключи, учётные данные и локальные файлы окружения.
 - Сканер использует эвристические шаблоны для распространённых токенов и ключей, а также проверяет локальные хранилища учётных данных. Он снижает риск, но не гарантирует обнаружение всех секретов.
@@ -271,13 +273,13 @@ Playwright автоматически запускает локальный HTTP
 
 Перед публикацией всё равно проверяйте изменения и историю вручную: автоматический сканер не обладает телепатией и не заменяет ревью.
 
-### Структура контента
+## Структура контента
 
 `index.html` — единый источник контента сайта и PDF-резюме. Основные секции: профиль, проекты, коммерческий опыт, навыки, образование и курсы. Самостоятельная практика Linux и инфраструктуры указана отдельно от трудового опыта.
 
 Подробности проектов раскрываются на месте: задача, назначение, архитектура или процесс, реализация, инженерные решения и ограничения. Приоритетный порядок: `infra-lab`, `orkestra`, `chat2ctx`, `job-hunter`, `lorequest`, `hh-rtf2pdf` и само портфолио. `job-hunter` описан только на публичном уровне, без приватной конфигурации и внутренних данных.
 
-### Обновление проектов
+## Обновление проектов
 
 1. Проверь публичную документацию и код проекта; не добавляй неподтверждённые результаты, production-метрики или скриншоты.
 2. Обнови краткое описание и раскрываемые детали карточки в `index.html`.
@@ -286,10 +288,10 @@ Playwright автоматически запускает локальный HTTP
 5. Если добавляется скриншот, используй только реальный публичный артефакт без секретов, персональных данных и приватного содержимого.
 6. Проверь обе языковые версии, PDF, клавиатурное управление и адаптивные ширины.
 
-### CI
+## CI
 
 GitHub Actions запускает `python -m pytest -q`, сборку обоих PDF во временный каталог, проверку HTML и сканирование репозитория на push в `main` и для каждого pull request. PDF публикуются как workflow artifact и не коммитятся из CI.
 
-### Деплой
+## Деплой
 
 Сайт публикуется через GitHub Pages: https://danarieel.github.io/
