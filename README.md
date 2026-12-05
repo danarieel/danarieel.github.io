@@ -127,6 +127,21 @@ Playwright автоматически запускает локальный HTTP
 
 Перед публикацией всё равно проверяйте изменения и историю вручную: автоматический сканер не обладает телепатией и не заменяет ревью.
 
+### Структура контента
+
+`index.html` — единый источник контента сайта и PDF-резюме. Основные секции: профиль, проекты, коммерческий опыт, навыки, образование и курсы. Самостоятельная практика Linux и инфраструктуры указана отдельно от трудового опыта.
+
+Подробности проектов раскрываются на месте: задача, назначение, архитектура или процесс, реализация, инженерные решения и ограничения. Приоритетный порядок: `infra-lab`, `orkestra`, `chat2ctx`, `job-hunter`, `lorequest`, `hh-rtf2pdf` и само портфолио. `job-hunter` описан только на публичном уровне, без приватной конфигурации и внутренних данных.
+
+### Обновление проектов
+
+1. Проверь публичную документацию и код проекта; не добавляй неподтверждённые результаты, production-метрики или скриншоты.
+2. Обнови краткое описание и раскрываемые детали карточки в `index.html`.
+3. Для каждого видимого текста сохрани английский текст и соответствующий атрибут `data-ru`.
+4. Сохрани нативную кнопку, `aria-expanded`, `aria-controls`, `aria-hidden` и `inert` для закрытой панели.
+5. Если добавляется скриншот, используй только реальный публичный артефакт без секретов, персональных данных и приватного содержимого.
+6. Проверь обе языковые версии, PDF, клавиатурное управление и адаптивные ширины.
+
 ### Деплой
 
 Сайт публикуется через GitHub Pages: https://danarieel.github.io/
@@ -253,6 +268,21 @@ No environment variables are required by the website or PDF generator. The PDF g
 - Public contact details in the CV are intentional portfolio content. This repository does not implement a general-purpose PII masking library.
 
 Review changes and Git history before publishing. Automated scanning is not a substitute for manual review.
+
+### Content structure
+
+`index.html` is the single source of truth for website content and PDF resumes. Main sections cover profile, projects, professional experience, skills, education and courses. Linux and infrastructure self-study is listed separately from employment history.
+
+Project details expand in place and explain the problem, purpose, architecture or workflow, implementation, engineering decisions and limitations. Priority order: `infra-lab`, `orkestra`, `chat2ctx`, `job-hunter`, `lorequest`, `hh-rtf2pdf`, followed by the portfolio itself. `job-hunter` is described only at a sanitized public level, without private configuration or internal data.
+
+### Project updates
+
+1. Review public project documentation and code; do not invent outcomes, production metrics or screenshots.
+2. Update the short summary and expandable project details in `index.html`.
+3. Keep English text and the matching `data-ru` translation for every visible localized string.
+4. Preserve native buttons, `aria-expanded`, `aria-controls`, `aria-hidden` and `inert` on collapsed panels.
+5. Add screenshots only when they are real public artifacts with no secrets, personal data or private content.
+6. Validate both languages, PDF generation, keyboard interaction and responsive viewport widths.
 
 ### Deployment
 
