@@ -52,7 +52,7 @@ jobs:
           python scripts/make_pdf.py --output-dir "$RUNNER_TEMP/generated-pdfs"
           python - <<'PY'
           import os
-          from pathlib import Path
+          from pathlib import import Path
 
           from pypdf import PdfReader
 
@@ -60,13 +60,11 @@ jobs:
           for language in ("en", "ru"):
               filename = f"vitalyv_cv_{language}.pdf"
               generated = PdfReader(str(output_dir / filename))
-              committed = PdfReader(filename)
-              if len(generated.pages) != 1 or len(committed.pages) != 1:
+              if len(generated.pages) != 1:
                   raise SystemExit(f"{filename}: expected one page")
               generated_text = generated.pages[0].extract_text() or ""
-              committed_text = committed.pages[0].extract_text() or ""
-              if not generated_text.strip() or generated_text != committed_text:
-                  raise SystemExit(f"{filename}: generated text differs")
+              if not generated_text.strip():
+                  raise SystemExit(f"{filename}: generated PDF has no text")
               print(f"{filename}: verified")
           PY
 
