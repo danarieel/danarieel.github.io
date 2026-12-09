@@ -53,6 +53,11 @@
   h2 { font: 500 12px/1.6 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ac); padding-top: 3px; }
   .profile { max-width: 66ch; white-space: pre-line; }
   .job + .job { margin-top: 32px; }
+  .job.self-study {
+    min-width: 0; overflow-wrap: anywhere;
+    border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px;
+  }
+  .job.self-study .job-head { min-height: 24px; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; }
   h3 { font-size: 16px; font-weight: 600; }
   .date { font-size: 13px; color: var(--dim); white-space: nowrap; }
@@ -357,10 +362,10 @@ I try to keep security in mind in my work.</p>
   <section>
     <h2 data-ru="Опыт работы">Experience</h2>
     <div>
-      <article class="job">
+      <article class="job self-study">
         <div class="job-head">
           <h3 data-ru="Самообразование и pet-проекты">Independent learning &amp; personal projects</h3>
-          <span class="date mono" data-ru="Апрель 2026 — настоящее время">Apr 2026 - Present</span>
+          <span class="date mono" data-ru="Ноябрь 2024 — Март 2025">Nov 2024 - Mar 2025</span>
         </div>
       </article>
 
@@ -388,7 +393,7 @@ I try to keep security in mind in my work.</p>
       </article>
 
 
-      <article class="job">
+      <article class="job self-study">
         <div class="job-head">
           <h3 data-ru="Самообразование">Independent learning</h3>
           <span class="date mono" data-ru="Декабрь 2024 — Февраль 2025">Dec 2024 - Feb 2025</span>
