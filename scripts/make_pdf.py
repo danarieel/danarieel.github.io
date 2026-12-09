@@ -339,19 +339,14 @@ def _job_entries(
         heading_cell = Paragraph(heading_markup, styles["job"])
 
         if date is not None:
+            date_text = plain_text(date, language)
+            if language == "ru":
+                date_text = date_text.replace("настоящее время", "н.в.")
+
             heading_row = Table(
                 [[
                     heading_cell,
-                    Paragraph(
-                        escape(
-                            plain_text(date, language).replace(
-                                "настоящее время", "н.в."
-                            )
-                            if language == "ru"
-                            else plain_text(date, language)
-                        ),
-                        styles["date"],
-                    ),
+                    Paragraph(escape(date_text), styles["date"]),
                 ]],
                 colWidths=[None, 40 * mm],
             )
