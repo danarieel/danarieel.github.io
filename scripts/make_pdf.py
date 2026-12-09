@@ -409,7 +409,8 @@ def _contact_markup(soup: BeautifulSoup, language: str) -> str:
     canonical = soup.find("link", rel="canonical")
     if canonical is not None and canonical.get("href"):
         href = str(canonical["href"]).strip()
-        links.append(safe_link_markup("Site: danarieel.github.io", href))
+        site_label = "Сайт:" if language == "ru" else "Site:"
+        links.append(safe_link_markup(f"{site_label} danarieel.github.io", href))
 
     if not links:
         raise PortfolioStructureError(
