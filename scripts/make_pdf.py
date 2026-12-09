@@ -272,7 +272,12 @@ def _styles(scale: float) -> dict[str, ParagraphStyle]:
             spaceBefore=3,
         ),
         "value": style("value", font_size=9.1, leading=11.8),
-        "profile": style("profile", leading=13.4, spaceAfter=3),
+        "profile": style(
+            "profile",
+            font_size=9.0,
+            leading=11.8,
+            spaceAfter=1.5,
+        ),
         "name": style(
             "name",
             font_name=FONT_BOLD,
@@ -339,10 +344,14 @@ def _job_entries(
         heading_cell = Paragraph(heading_markup, styles["job"])
 
         if date is not None:
+            date_text = plain_text(date, language)
+            if language == "ru":
+                date_text = date_text.replace("настоящее время", "н.в.")
+
             heading_row = Table(
                 [[
                     heading_cell,
-                    Paragraph(paragraph_text(date, language), styles["date"]),
+                    Paragraph(escape(date_text), styles["date"]),
                 ]],
                 colWidths=[None, 40 * mm],
             )
@@ -456,7 +465,14 @@ def build_pdf(
         )
     profile_text = plain_text(profile_element, language, separator="\\n")
     profile_flowables = [
-        Paragraph(escape(" ".join(paragraph.split())), styles["profile"])
+        Paragraph(
+            "<br/>".join(
+                escape(line.strip())
+                for line in paragraph.splitlines()
+                if line.strip()
+            ),
+            styles["profile"],
+        )
         for paragraph in profile_text.split("\n\n")
         if paragraph.strip()
     ]
@@ -556,7 +572,7 @@ def build_pdf(
         author=name,
     )
     document.build(
-        header + [profile_table, Spacer(1, 14), body_table],
+        header + [profile_table, Spacer(1, 8), body_table],
         onFirstPage=_dark_background,
         onLaterPages=_dark_background,
         canvasmaker=_invariant_canvas,
