@@ -160,15 +160,7 @@
 
   <section>
     <h2 data-ru="О себе">Profile</h2>
-    <p class="profile" data-ru="Специалист технической поддержки с коммерческим опытом в fintech/web3 и SOC: около 1 года 8 месяцев (SOC — 6 месяцев, L1→L2 — 14 месяцев).
-
-Разбираю инциденты от симптома до первопричины: логи, метрики, PostgreSQL, REST API и сетевые инструменты. На L2 готовлю воспроизводимые эскалации, взаимодействую с Dev, QA и Compliance. Предложенные мной правила обработки обращений стали стандартом команды.
-
-Сейчас развиваю инфраструктурное направление через личные практические проекты: Linux, Docker Compose, PostgreSQL, Prometheus, Grafana, Nginx, Bash и Python. Автоматизацию и локальные LLM изучаю и применяю в собственных проектах, а не представляю как коммерческий production-опыт.
-
-Английский B1; рабочая коммуникация с пользователями и B2B-партнёрами на предыдущем месте велась на английском.
-
-Ищу удалённую роль в Technical Support L2, Infrastructure Operations или Technical Operations с возможностью развиваться в Linux, мониторинге и автоматизации. Не рассматриваю позиции с on-call.">Technical support engineer with commercial fintech/web3 and SOC experience: about 1 year 8 months (6 months in SOC, 14 months in L1→L2 support).
+    <p class="profile" data-ru="Специалист технической поддержки с коммерческим опытом в международном финтех-проекте в сфере криптообмена и SOC: около 1 года 8 месяцев (SOC — 6 месяцев, L1→L2 — 14 месяцев).\n\nРазбирал пользовательские и инфраструктурные инциденты, участвовал в улучшении процессов поддержки. Предложенные мной правила обработки обращений стали стандартом команды.\n\nИспользую LLM через API и локальные модели для автоматизации задач, активно работаю с ИИ-агентами и изучаю оркестрацию.\n\nИщу удалённые позиции:\n— Technical Support L2\n— Infrastructure Engineer / Системный администратор\n— Automation / AI Ops Engineer\n— Technical Support L1 (только в инфраструктурных или security-продуктах с возможностью роста в инфраструктуру)\n\nУсловия: только удалённая работа. Не рассматриваю ночные смены и on-call.\nФокус развития: Linux, Docker, автоматизация инфраструктуры. Безопасность воспринимаю как базовый принцип работы, а не как отдельную задачу.">Technical support engineer with commercial fintech/web3 and SOC experience: about 1 year 8 months (6 months in SOC, 14 months in L1→L2 support).
 
 Investigate incidents from symptoms to root cause using logs, metrics, PostgreSQL, REST APIs and network tools. In L2, prepare reproducible escalations and coordinate with Dev, QA and Compliance. Process rules I proposed became part of the team's standard workflow.
 
@@ -181,6 +173,7 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 
   <section>
     <h2 data-ru="Проекты">Projects</h2>
+    <p class="co project-note" data-ru="Все проекты в этом портфолио — некоммерческие pet-проекты для личного использования и обучения.">All projects listed here are non-commercial pet projects for personal use and learning.</p>
     <div class="projects-grid">
 
 <article class="project-card" data-project="infra-lab">
@@ -189,14 +182,14 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-infra-lab" aria-labelledby="project-name-infra-lab project-toggle-label-infra-lab"><span class="project-toggle-label" id="project-toggle-label-infra-lab" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Docker · Prometheus · Grafana · Nginx">Docker · Prometheus · Grafana · Nginx</span>
         </div>
-        <p class="co" data-ru="Учебный стенд по Observability и управлению логами в едином Docker Compose.">Educational infrastructure lab for Observability and log management in a single Docker Compose stack.</p>
+        <p class="co" data-ru="Учебная персональная инфраструктура на Docker Compose, которую развиваю как единую систему мониторинга, сбора данных и автоматизации.">Educational infrastructure lab for Observability and log management in a single Docker Compose stack.</p>
         <div class="details" id="project-details-infra-lab">
           <div>
             <ul>
-              <li data-ru="Задача: Единый воспроизводимый стенд для практики мониторинга сервисов, алертинга и анализа логов Nginx. Это учебная инфраструктура, а не production-система.">Problem: A single, reproducible lab is needed to practice service observability, alerting and Nginx log analysis without presenting a learning environment as production infrastructure.</li>
-              <li data-ru="Архитектура: Docker Compose объединяет Nginx, Prometheus, Alertmanager, Grafana, node_exporter, postgres_exporter и PostgreSQL. Nginx служит точкой входа, Prometheus собирает метрики, Grafana отображает их.">Architecture: Docker Compose connects Nginx, Prometheus, Alertmanager, Grafana, node_exporter, postgres_exporter and PostgreSQL. Nginx provides the entry point; Prometheus scrapes metrics; Grafana visualizes them.</li>
-              <li data-ru="Реализация: Подготовлены дашборды и правила алертинга, тестовые данные PostgreSQL и Bash/awk-отчёт по access.log Nginx с ручным запуском или через cron.">Implementation: Provisioned dashboards and alert rules, added synthetic PostgreSQL data, and built a Bash/awk report for Nginx access logs that can run manually or via cron.</li>
-              <li data-ru="Решения и ограничения: Компоненты разделены по модулям, но запускаются как единый стенд; метрики хоста и БД собираются экспортерами. Документированы ограничения Docker Desktop и отсутствие метрик уровня контейнеров.">Decisions &amp; limits: Kept components modular while composing them into one lab; used exporters for host and database metrics. Documented known limitations, including Docker Desktop metric scope and missing container-level metrics.</li>
+              <li data-ru="Назначение: объединить сервисы, которые работают вместе, собирают метрики и данные для мониторинга, анализа и дальнейших улучшений.">Problem: A single, reproducible lab is needed to practice service observability, alerting and Nginx log analysis without presenting a learning environment as production infrastructure.</li>
+              <li data-ru="Состав: Nginx, Prometheus, Alertmanager, Grafana, exporters и PostgreSQL объединены в Docker Compose. Prometheus собирает метрики, Grafana показывает их, Alertmanager обрабатывает оповещения.">Architecture: Docker Compose connects Nginx, Prometheus, Alertmanager, Grafana, node_exporter, postgres_exporter and PostgreSQL. Nginx provides the entry point; Prometheus scrapes metrics; Grafana visualizes them.</li>
+              <li data-ru="Дополнительно: подготовлены дашборды и правила оповещений, тестовые данные PostgreSQL и Bash/awk-отчёт по access.log Nginx.">Implementation: Provisioned dashboards and alert rules, added synthetic PostgreSQL data, and built a Bash/awk report for Nginx access logs that can run manually or via cron.</li>
+              <li data-ru="Особенности: Nginx предоставляет общий локальный адрес для интерфейсов. Метрики системы и базы данных собираются через exporters; метрики отдельных контейнеров пока не собираются. В Docker Desktop метрики могут относиться к Linux VM.">Decisions &amp; limits: Kept components modular while composing them into one lab; used exporters for host and database metrics. Documented known limitations, including Docker Desktop metric scope and missing container-level metrics.</li>
             </ul>
           </div>
         </div>
@@ -214,7 +207,7 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
             <ul>
               <li data-ru="Назначение: Локальный конвейер, который превращает неструктурированный ввод в проверенный и отслеживаемый результат с помощью трёх специализированных агентов.">Purpose: A self-hosted workflow that turns an unstructured input into a reviewed, traceable result using three specialized local-model agents.</li>
               <li data-ru="Процесс: n8n направляет ввод через Диспетчера, Аналитика и Ревьюера. PostgreSQL хранит запуски и попытки агентов; Grafana показывает статусы, ответы, токены и время выполнения.">Workflow: n8n routes input through Dispatcher, Analyst and Reviewer. PostgreSQL stores runs and agent attempts; Grafana exposes run status, responses, token usage and timing.</li>
-              <li data-ru="Решения: Ollama выполняет локальный инференс; опубликованные порты привязаны к loopback. Ответы моделей валидируются, ошибки сохраняются. Ревьюер выдаёт вердикт, но не запускает автоматический цикл исправления.">Decisions: Ollama performs local inference; published service ports are bound to loopback. Model output is validated and failures are recorded. Reviewer returns a verdict but does not start an automatic repair loop.</li>
+              <li data-ru="Особенности: модели работают локально через Ollama, а интерфейсы сервисов доступны только с локального компьютера. Ревьюер оценивает итог и выдаёт вердикт, но не исправляет его автоматически.">Decisions: Ollama performs local inference; published service ports are bound to loopback. Model output is validated and failures are recorded. Reviewer returns a verdict but does not start an automatic repair loop.</li>
               <li data-ru="Реализация: Добавлены обработка сбоев, Error Workflow в n8n, watchdog зависших запусков и дашборды Grafana на основе истории запусков.">Implementation: Includes failure handling, an n8n Error Workflow, a watchdog for stuck runs and Grafana dashboards backed by persistent run history.</li>
             </ul>
           </div>
@@ -227,14 +220,14 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-chat2ctx" aria-labelledby="project-name-chat2ctx project-toggle-label-chat2ctx"><span class="project-toggle-label" id="project-toggle-label-chat2ctx" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Python · CLI · стандартная библиотека">Python · CLI · standard library</span>
         </div>
-        <p class="co" data-ru="Локальный CLI: конвертирует выгрузки ChatGPT, Claude и Grok в Markdown и проверяет на утечку данных.">Local CLI: converts ChatGPT, Claude and Grok exports to Markdown and scans for data leaks.</p>
+        <p class="co" data-ru="Локальная утилита для обработки экспортов переписок ChatGPT, Claude и Grok и проверки их на конфиденциальные данные.">Local CLI: converts ChatGPT, Claude and Grok exports to Markdown and scans for data leaks.</p>
         <div class="details" id="project-details-chat2ctx">
           <div>
             <ul>
-              <li data-ru="Задача: Экспорты переписок неудобно использовать как структурированный контекст; перед публикацией в них нужно искать персональные данные и секреты.">Problem: Conversation exports are difficult to reuse as clean context and may contain personal data or credentials that should not be shared.</li>
-              <li data-ru="Процесс: Локальная CLI-утилита на Python преобразует экспорты ChatGPT, Claude и Grok в отдельные Markdown-файлы, затем проверяет исходники и результаты по шаблонам чувствительных данных.">Workflow: A local Python CLI parses ChatGPT, Claude and Grok exports into one Markdown file per conversation, then scans source and output paths for configured sensitive-data patterns.</li>
-              <li data-ru="Решения: В runtime используется только стандартная библиотека Python, данные не отправляются во внешние сервисы. Найденные значения маскируются в терминальном и JSON-выводе; бинарные и неподдерживаемые данные отмечаются как непроверенные, а не безопасные.">Decisions: Runtime uses only the Python standard library and does not upload data to external services. Detected values are redacted in terminal and JSON output; binary and unsupported content is reported as uninspected rather than treated as safe.</li>
-              <li data-ru="Ограничения: Сканер эвристический: возможны пропуски и ложные срабатывания. Это не DLP и не гарантия безопасности публикации; ручная проверка обязательна.">Limitations: The scanner is heuristic, can miss data or produce false positives, and is not a DLP guarantee. Manual review remains necessary.</li>
+              <li data-ru="Назначение: привести экспортированные переписки к удобному для чтения формату и проверить их перед дальнейшим использованием или передачей.">Problem: Conversation exports are difficult to reuse as clean context and may contain personal data or credentials that should not be shared.</li>
+              <li data-ru="Процесс: утилита разбирает JSON-экспорты ChatGPT, Claude и Grok, восстанавливает порядок сообщений и сохраняет каждый диалог отдельным Markdown-файлом.">Workflow: A local Python CLI parses ChatGPT, Claude and Grok exports into one Markdown file per conversation, then scans source and output paths for configured sensitive-data patterns.</li>
+              <li data-ru="Проверка: ищет распространённые персональные данные и секреты, например email, телефоны, номера карт и API-токены. Найденные значения показываются в отчёте в замаскированном виде.">Decisions: Runtime uses only the Python standard library and does not upload data to external services. Detected values are redacted in terminal and JSON output; binary and unsupported content is reported as uninspected rather than treated as safe.</li>
+              <li data-ru="Ограничения: поиск основан на шаблонах и эвристиках, поэтому возможны пропуски и ложные срабатывания. Утилита не изменяет исходные файлы.">Limitations: The scanner is heuristic, can miss data or produce false positives, and is not a DLP guarantee. Manual review remains necessary.</li>
             </ul>
           </div>
         </div>
@@ -246,14 +239,14 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-job-hunter" aria-labelledby="project-name-job-hunter project-toggle-label-job-hunter"><span class="project-toggle-label" id="project-toggle-label-job-hunter" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono">Python · SQLite · Telegram · LLM</span>
         </div>
-        <p class="co" data-ru="Личный проект: конвейер сбора и оценки вакансий с уведомлениями в Telegram.">Personal project: a job collection and scoring pipeline with Telegram notifications.</p>
+        <p class="co" data-ru="Инструмент для сбора вакансий, оценки их релевантности с помощью ИИ и отправки подходящих предложений в Telegram.">Personal project: a job collection and scoring pipeline with Telegram notifications.</p>
         <div class="details" id="project-details-job-hunter">
           <div>
             <ul>
-              <li data-ru="Назначение: автоматизировать сбор вакансий и первичную оценку их релевантности для дальнейшего ручного просмотра.">Purpose: automate vacancy collection and initial relevance scoring for later human review.</li>
-              <li data-ru="Процесс: подключённые источники передают вакансии адаптерам; результаты оценки сохраняются в SQLite, подходящие предложения отправляются в настроенный приватный Telegram-чат.">Workflow: source adapters collect vacancies; scoring results are stored in SQLite, and matching listings are sent to a configured private Telegram chat.</li>
-              <li data-ru="Решения: LLM используется для двухэтапной оценки с проверкой JSON-ответов; предусмотрены дедупликация, повторы и обработка недоступности провайдера.">Decisions: two-stage LLM scoring with JSON validation, deduplication, retries and provider-unavailability handling.</li>
-              <li data-ru="Ограничения: основной источник — hh.ru; сбор из Telegram-каналов отключён по умолчанию. Habr Career не используется. Это личный проект, не коммерческий production-сервис.">Scope: hh.ru is the primary source; Telegram channel collection is disabled by default. Habr Career is not used. This is a personal project, not a commercial production service.</li>
+              <li data-ru="Назначение: автоматизировать поиск вакансий и первичный отбор предложений, которые стоит рассмотреть вручную.">Purpose: automate vacancy collection and initial relevance scoring for later human review.</li>
+              <li data-ru="Процесс: источники передают вакансии адаптерам; данные приводятся к единому формату, дубликаты отсекаются, результаты оценки сохраняются в SQLite, а подходящие предложения отправляются в приватный Telegram-чат.">Workflow: source adapters collect vacancies; scoring results are stored in SQLite, and matching listings are sent to a configured private Telegram chat.</li>
+              <li data-ru="Оценка: сначала правила отсеивают явно неподходящие вакансии, затем LLM в два этапа оценивает релевантность. Ответы проверяются, предусмотрены повторы при временных ошибках и обработка недоступности провайдера.">Decisions: two-stage LLM scoring with JSON validation, deduplication, retries and provider-unavailability handling.</li>
+              <li data-ru="Сейчас основной источник — hh.ru; сбор из Telegram-каналов отключён по умолчанию, Habr Career не используется. В дальнейшем планирую подключать новые источники и улучшать подбор с учётом моего опыта, навыков и предпочтений, чтобы меньше зависеть от фильтров одной площадки.">Scope: hh.ru is the primary source; Telegram channel collection is disabled by default. Habr Career is not used. This is a personal project, not a commercial production service.</li>
             </ul>
           </div>
         </div>
@@ -265,14 +258,14 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-lorequest" aria-labelledby="project-name-lorequest project-toggle-label-lorequest"><span class="project-toggle-label" id="project-toggle-label-lorequest" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Python · aiogram · LLM (API/Ollama)">Python · aiogram · LLM (API/Ollama)</span>
         </div>
-        <p class="co" data-ru="Текстовый квест в Telegram: сюжет и логика в YAML, LLM генерирует комментарии рассказчика.">Telegram text-quest: plot and logic in YAML, LLM generates narrator commentary.</p>
+        <p class="co" data-ru="Telegram-бот для текстовых приключений: сценарии и правила заданы заранее, ИИ дополняет их репликами рассказчика.">Telegram text-quest: plot and logic in YAML, LLM generates narrator commentary.</p>
         <div class="details" id="project-details-lorequest">
           <div>
             <ul>
-              <li data-ru="Назначение: Движок текстовых квестов для Telegram, который отделяет авторский сюжет от логики приложения и использует LLM как ограниченного рассказчика.">Purpose: A Telegram text-quest engine that separates authored story content from runtime behavior and uses an LLM as a constrained narrator.</li>
-              <li data-ru="Архитектура: Сюжетные паки и правила хранятся в YAML; Python отвечает за валидацию, состояние игры, Telegram-интерфейс и интеграцию модели. Прогресс пользователей хранится отдельно.">Architecture: Story packs and rules live in YAML; Python handles validation, game state, Telegram interaction and model integration. User progress is stored separately.</li>
-              <li data-ru="Решения: Модель не управляет локациями и вариантами выбора. Ответы очищаются и валидируются; число повторов ограничено, предусмотрен авторский fallback. Доступ к боту и генерации паков ограничен владельцем.">Decisions: The model does not control locations or choices. Responses are cleaned and validated, with bounded retries and authored fallback text. Owner-only access is enabled for bot and pack generation features.</li>
-              <li data-ru="Реализация: Реализованы загрузка и проверка паков, изолированные пользовательские сессии, сохранение прогресса и Telegram-сценарий /create с генерацией YAML-паков по схеме.">Implementation: Includes pack loading and validation, isolated user sessions, progress persistence and a Telegram /create flow that generates schema-checked YAML packs.</li>
+              <li data-ru="Назначение: запускать текстовые квесты в Telegram и сохранять прогресс игрока.">Purpose: A Telegram text-quest engine that separates authored story content from runtime behavior and uses an LLM as a constrained narrator.</li>
+              <li data-ru="Как устроен сюжет: истории и правила хранятся в YAML-файлах, а Python управляет ходом игры, выбором игрока и сохранением прогресса.">Architecture: Story packs and rules live in YAML; Python handles validation, game state, Telegram interaction and model integration. User progress is stored separately.</li>
+              <li data-ru="Роль ИИ: модель генерирует только текст рассказчика и не меняет сюжетные развилки или доступные варианты выбора. Ответы проверяются, при сбое используется заранее подготовленный текст.">Decisions: The model does not control locations or choices. Responses are cleaned and validated, with bounded retries and authored fallback text. Owner-only access is enabled for bot and pack generation features.</li>
+              <li data-ru="Дополнительно: есть загрузка и проверка сюжетных наборов, отдельные игровые сессии и команда /create для подготовки новых сценариев. Управление ботом и генерацией доступно владельцу.">Implementation: Includes pack loading and validation, isolated user sessions, progress persistence and a Telegram /create flow that generates schema-checked YAML packs.</li>
             </ul>
           </div>
         </div>
@@ -284,14 +277,14 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-hh-rtf2pdf" aria-labelledby="project-name-hh-rtf2pdf project-toggle-label-hh-rtf2pdf"><span class="project-toggle-label" id="project-toggle-label-hh-rtf2pdf" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="Python · aiogram · ReportLab">Python · aiogram · ReportLab</span>
         </div>
-        <p class="co" data-ru="Telegram-бот: конвертирует стандартные RTF-выгрузки hh.ru в стильные тёмные PDF.">Telegram bot: converts hh.ru RTF exports into stylish dark-themed PDFs.</p>
+        <p class="co" data-ru="Telegram-бот и CLI для преобразования RTF-резюме из hh.ru в PDF.">Telegram bot: converts hh.ru RTF exports into stylish dark-themed PDFs.</p>
         <div class="details" id="project-details-hh-rtf2pdf">
           <div>
             <ul>
-              <li data-ru="Назначение: Локальный конвертер RTF-экспортов резюме hh.ru в структурированный PDF с тёмным оформлением.">Purpose: A local converter for hh.ru RTF resume exports that produces a structured, dark-themed PDF.</li>
-              <li data-ru="Процесс: Парсер извлекает разделы резюме, а ReportLab формирует PDF. Доступны Telegram-интерфейс и командная строка.">Workflow: The parser extracts resume sections and the ReportLab renderer builds the PDF. The project also provides Telegram and command-line entry points.</li>
-              <li data-ru="Решения: Перед разбором проверяются размер и заголовок RTF; Telegram-загрузки обрабатываются во временных каталогах с ограничением размера. Парсинг и генерация PDF не блокируют event loop.">Decisions: Input size and RTF headers are checked before parsing; Telegram uploads use isolated temporary directories and bounded downloads. Parsing and PDF generation run outside the event loop.</li>
-              <li data-ru="Ограничения: Парсер рассчитан на распространённые форматы экспорта hh.ru и не является универсальным парсером резюме. Новые форматы следует проверять на обезличенных фикстурах.">Limitations: The parser targets common hh.ru export layouts and is not a general-purpose resume parser. Test new formats with anonymized fixtures.</li>
+              <li data-ru="Назначение: преобразовать резюме, экспортированное с hh.ru в RTF, в аккуратно оформленный PDF.">Purpose: A local converter for hh.ru RTF resume exports that produces a structured, dark-themed PDF.</li>
+              <li data-ru="Как работает: программа извлекает основные разделы резюме и собирает PDF формата A4. Запустить конвертацию можно через Telegram или командную строку.">Workflow: The parser extracts resume sections and the ReportLab renderer builds the PDF. The project also provides Telegram and command-line entry points.</li>
+              <li data-ru="Безопасность: перед обработкой проверяются формат и размер файла. Telegram-загрузки хранятся во временной папке и удаляются после завершения; тяжёлая обработка не блокирует работу бота.">Decisions: Input size and RTF headers are checked before parsing; Telegram uploads use isolated temporary directories and bounded downloads. Parsing and PDF generation run outside the event loop.</li>
+              <li data-ru="Ограничения: парсер рассчитан на распространённые форматы экспорта hh.ru. Нестандартные или изменённые шаблоны могут потребовать доработки.">Limitations: The parser targets common hh.ru export layouts and is not a general-purpose resume parser. Test new formats with anonymized fixtures.</li>
             </ul>
           </div>
         </div>
@@ -303,14 +296,14 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           <button class="project-toggle mono" type="button" aria-expanded="false" aria-controls="project-details-site" aria-labelledby="project-name-site project-toggle-label-site"><span class="project-toggle-label" id="project-toggle-label-site" data-ru="Подробнее" data-close-en="Hide details" data-close-ru="Свернуть">Details</span></button>
           <span class="date mono" data-ru="HTML · CSS · JS · Python">HTML · CSS · JS · Python</span>
         </div>
-        <p class="co" data-ru="Сайт-портфолио с тёмной темой, переключением RU/EN и генерацией PDF-резюме.">Personal portfolio site with dark theme, RU/EN toggle and generated PDF resumes.</p>
+        <p class="co" data-ru="Личный сайт с информацией об опыте, навыках и проектах, а также резюме на русском и английском языках.">Personal portfolio site with dark theme, RU/EN toggle and generated PDF resumes.</p>
         <div class="details" id="project-details-site">
           <div>
             <ul>
-              <li data-ru="Назначение: Лёгкое двуязычное техническое портфолио и CV, которое объясняет проекты без необходимости сразу переходить на GitHub.">Purpose: A lightweight bilingual technical portfolio and CV, designed to explain project work without requiring visitors to open GitHub first.</li>
-              <li data-ru="Архитектура: Один семантический HTML-документ содержит контент и CSS; vanilla JavaScript отвечает за переключение языка и аккордеон проектов. Python использует тот же источник для генерации PDF на русском и английском.">Architecture: A single semantic HTML document contains content and CSS; vanilla JavaScript handles language switching and the project accordion. Python parses the same source to generate EN/RU PDF resumes.</li>
-              <li data-ru="Решения: Frontend-фреймворк и runtime-зависимости не нужны. Выбор языка сохраняется локально, если браузерное хранилище доступно; раскрытие проектов управляется нативными кнопками и ARIA-атрибутами.">Decisions: No frontend framework or runtime dependency is required. Language preference is stored locally when browser storage is available; project details use native buttons and disclosure attributes.</li>
-              <li data-ru="Проверки: Python-тесты, Playwright и axe-core проверяют генерацию документов, переключение языка, клавиатурное управление и адаптивную вёрстку.">Validation: Python tests, Playwright browser tests and axe-core checks cover document generation, language switching, keyboard interaction and responsive layouts.</li>
+              <li data-ru="Назначение: собрать опыт работы, навыки и проекты на одной странице, чтобы их можно было быстро просмотреть без перехода по каждому репозиторию.">Purpose: A lightweight bilingual technical portfolio and CV, designed to explain project work without requiring visitors to open GitHub first.</li>
+              <li data-ru="Содержание: сайт поддерживает русский и английский языки и позволяет раскрывать подробности проектов.">Architecture: A single semantic HTML document contains content and CSS; vanilla JavaScript handles language switching and the project accordion. Python parses the same source to generate EN/RU PDF resumes.</li>
+              <li data-ru="PDF: данные сайта используются для создания отдельных PDF-версий резюме на русском и английском языках.">Decisions: No frontend framework or runtime dependency is required. Language preference is stored locally when browser storage is available; project details use native buttons and disclosure attributes.</li>
+              <li data-ru="Реализация: сайт работает без frontend-фреймворков; переключение языка и раскрытие карточек проектов сделаны на JavaScript.">Validation: Python tests, Playwright browser tests and axe-core checks cover document generation, language switching, keyboard interaction and responsive layouts.</li>
             </ul>
           </div>
         </div>
@@ -325,10 +318,17 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
     <div>
       <article class="job">
         <div class="job-head">
+          <h3 data-ru="Самообразование и pet-проекты">Self-education &amp; personal projects</h3>
+          <span class="date mono" data-ru="Апрель 2026 — настоящее время">Apr 2026 - Present</span>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
           <h3 data-ru="Инженер технической поддержки (L1→L2)">Technical Support Engineer (L1→L2)</h3>
           <span class="date mono" data-ru="Март 2025 - Апрель 2026">Mar 2025 - Apr 2026</span>
         </div>
-        <p class="co" data-ru="Evercode Lab — международный криптообменник, удалённо">Evercode Lab — international crypto exchange, remote</p>
+        <p class="co" data-ru="Evercode Lab — международный финтех-проект в сфере криптообмена, удалённо">Evercode Lab — international fintech project in crypto, remote</p>
         <ul>
           <li data-ru="Работал в международной среде: вся коммуникация с пользователями и B2B-партнёрами на английском (переписка, документация, эскалации)">Worked in an international environment: all communication with users and B2B partners in English (correspondence, documentation, escalations)</li>
           <li data-ru="Прошёл путь от L1 до L2 (повышение в январе 2026); обрабатывал высокий поток обращений пользователей и партнёров (B2B) через Zendesk, Telegram, Slack в рамках жёсткого SLA (95-100% по внутренней статистике); на L1 ~4 000 обращений, 30-80 в день">Grew from L1 to L2 (promoted Jan 2026); handled a high volume of user and partner (B2B) requests via Zendesk, Telegram, Slack within a strict SLA (95-100% internal stats); ~4,000 requests on L1, 30-80 per day</li>
@@ -344,6 +344,13 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
 
       <article class="job">
         <div class="job-head">
+          <h3 data-ru="Самообразование">Self-education</h3>
+          <span class="date mono" data-ru="Декабрь 2024 — Февраль 2025">Dec 2024 - Feb 2025</span>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
           <h3 data-ru="Аналитик SOC (L1)">SOC Analyst (L1)</h3>
           <span class="date mono" data-ru="Июнь 2024 - Ноябрь 2024">Jun 2024 - Nov 2024</span>
         </div>
@@ -353,7 +360,7 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
           <li data-ru="Мониторил ИБ и инфраструктурные алерты (собственная инфраструктура и крупный заказчик) в SIEM: Wazuh, MaxPatrol SIEM, SearchInform; эскалировал инциденты и вёл документацию в Jira, Confluence, Redmine">Monitored security and infrastructure alerts (own infrastructure and a large customer) in SIEM: Wazuh, MaxPatrol SIEM, SearchInform; escalated incidents and kept records in Jira, Confluence, Redmine</li>
           <li data-ru="Реагировал на алерты фаервола и подозрительную сетевую активность; периодические проверки периметра; анализ трафика через NetFlow, Wireshark и WAF (PTAF)">Responded to firewall alerts and suspicious network activity; periodic perimeter checks; traffic analysis via NetFlow, Wireshark and WAF (PTAF)</li>
           <li data-ru="Администрировал виртуальные машины (VMware vSphere, SSH): работоспособность, пинг серверов, мониторинг процессов">Administered virtual machines (VMware vSphere, SSH): health checks, server ping, process monitoring</li>
-          <li data-ru="Настраивал СЗИ: антивирус (KAV), почтовый шлюз (KSMG), honeypot-ловушки; готовил регулярные отчёты; обучал новых сотрудников работе с инструментами SOC">Configured security tools: antivirus (KAV), mail gateway (KSMG), honeypot traps; prepared regular reports; trained new staff on SOC tools</li>
+          <li data-ru="Мониторил срабатывания СЗИ (KAV, KSMG и honeypot-системы), фиксировал события и передавал информацию ответственным специалистам; готовил регулярные отчёты и обучал новых сотрудников работе с инструментами SOC">Configured security tools: antivirus (KAV), mail gateway (KSMG), honeypot traps; prepared regular reports; trained new staff on SOC tools</li>
         </ul>
       </article>
     </div>
@@ -366,10 +373,10 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
       <div class="kv"><span class="k mono">API</span><span>REST / Postman</span></div>
       <div class="kv"><span class="k mono" data-ru="Мониторинг">Monitoring</span><span>Grafana / Zabbix / Prometheus (basic)</span></div>
       <div class="kv"><span class="k mono" data-ru="Безопасность">Security</span><span>Wazuh / SIEM / WAF / Wireshark / NetFlow</span></div>
-      <div class="kv"><span class="k mono" data-ru="Инфраструктура">Infrastructure</span><span>Linux (systemd, nginx, cron) / Docker, Docker Compose, LXC (basic) / VMware vSphere / SSH</span></div>
-      <div class="kv"><span class="k mono" data-ru="Автоматизация и AI">Automation &amp; AI</span><span data-ru="Bash / Python (с LLM) / Git / GitHub / n8n / Ollama">Bash / Python (with LLM) / Git / GitHub / n8n / Ollama</span></div>
-      <div class="kv"><span class="k mono" data-ru="LLM-инструменты">LLM tools</span><span data-ru="ChatGPT / Claude / Grok / DeepSeek / OpenRouter (API routing) / Cline (VS Code)">ChatGPT / Claude / Grok / DeepSeek / OpenRouter (API routing) / Cline (VS Code)</span></div>
-      <div class="kv"><span class="k mono" data-ru="Инструменты">Tools</span><span>Jira / Confluence / Zendesk / Slack / DBeaver / Blockchain explorers (Etherscan, BscScan) — transaction verification and incident diagnostics</span></div>
+      <div class="kv"><span class="k mono" data-ru="Инфраструктура">Infrastructure</span><span>Linux / Docker, Docker Compose, LXC (basic) / VMware vSphere / SSH</span></div>
+      <div class="kv"><span class="k mono" data-ru="Автоматизация">Automation</span><span data-ru="Bash / Python / n8n">Bash / Python / n8n</span></div>
+      <div class="kv"><span class="k mono" data-ru="AI-инструменты">AI tools</span><span data-ru="ChatGPT / Claude / Grok / DeepSeek / OpenRouter API / Ollama / Cline (расширение для VS Code)">ChatGPT / Claude / Grok / DeepSeek / OpenRouter API / Ollama / Cline (VS Code extension)</span></div>
+      <div class="kv"><span class="k mono" data-ru="Инструменты">Tools</span><span>Git / GitHub / Jira / Confluence / Zendesk / Slack / DBeaver</span></div>
       <div class="kv"><span class="k mono" data-ru="Домен">Domain</span><span>Fintech / Crypto / Web3</span></div>
       <div class="kv"><span class="k mono" data-ru="Языки">Languages</span><span data-ru="Английский B1 / Русский родной">English B1 / Russian native</span></div>
     </div>
@@ -389,8 +396,7 @@ Looking for a remote Technical Support L2, Infrastructure Operations or Technica
   <section>
     <h2 data-ru="Курсы">Courses</h2>
     <div>
-      <div class="kv"><span class="k mono" data-ru="2024-2025">2024-2025</span><span data-ru="Самостоятельная практика: Linux, systemd, сети, Docker, PostgreSQL и резервное копирование">Self-study labs: Linux, systemd, networking, Docker, PostgreSQL and backups</span><span class="p" data-ru="Практические лабораторные">Hands-on labs</span></div>
-      <div class="kv"><span class="k mono">2025</span><span data-ru="SQL (4 месяца): база, написание запросов, тесты">SQL (4 months): basics, query writing, tests</span><span class="p">DBI</span></div>
+      <div class="kv"><span class="k mono">2025</span><span data-ru="SQL на PostgreSQL (4 месяца): основы, написание запросов и тесты">SQL (4 months): basics, query writing, tests</span><span class="p">DBI</span></div>
       <div class="kv"><span class="k mono">2024</span><span data-ru="Реагирование на инциденты">Incident Response</span><span class="p">Codeby Academy</span></div>
       <div class="kv"><span class="k mono">2023</span><span data-ru="Bash и администрирование">Bash &amp; System Administration</span><span class="p">Stepik</span></div>
       <div class="kv"><span class="k mono">2023</span><span data-ru="Linux. Введение в администрирование">Linux Administration</span><span class="p" data-ru="ЦК ЮФУ">SFU Digital Dept</span></div>
