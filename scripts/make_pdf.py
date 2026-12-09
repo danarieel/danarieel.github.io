@@ -468,7 +468,7 @@ def build_pdf(
             ),
             styles["profile"],
         )
-        for paragraph in profile_text.split("\\n\\n")
+        for paragraph in profile_text.split("\n\n")
         if paragraph.strip()
     ]
     profile_flowables = (
