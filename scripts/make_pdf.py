@@ -272,7 +272,12 @@ def _styles(scale: float) -> dict[str, ParagraphStyle]:
             spaceBefore=3,
         ),
         "value": style("value", font_size=9.1, leading=11.8),
-        "profile": style("profile", leading=13.4, spaceAfter=3),
+        "profile": style(
+            "profile",
+            font_size=9.0,
+            leading=11.8,
+            spaceAfter=1.5,
+        ),
         "name": style(
             "name",
             font_name=FONT_BOLD,
@@ -567,7 +572,7 @@ def build_pdf(
         author=name,
     )
     document.build(
-        header + [profile_table, Spacer(1, 14), body_table],
+        header + [profile_table, Spacer(1, 8), body_table],
         onFirstPage=_dark_background,
         onLaterPages=_dark_background,
         canvasmaker=_invariant_canvas,
