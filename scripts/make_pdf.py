@@ -460,8 +460,15 @@ def build_pdf(
         )
     profile_text = plain_text(profile_element, language, separator="\\n")
     profile_flowables = [
-        Paragraph(escape(" ".join(paragraph.split())), styles["profile"])
-        for paragraph in profile_text.split("\n\n")
+        Paragraph(
+            "<br/>".join(
+                escape(line.strip())
+                for line in paragraph.splitlines()
+                if line.strip()
+            ),
+            styles["profile"],
+        )
+        for paragraph in profile_text.split("\\n\\n")
         if paragraph.strip()
     ]
     profile_flowables = (
