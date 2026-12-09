@@ -342,7 +342,16 @@ def _job_entries(
             heading_row = Table(
                 [[
                     heading_cell,
-                    Paragraph(paragraph_text(date, language), styles["date"]),
+                    Paragraph(
+                        escape(
+                            plain_text(date, language).replace(
+                                "настоящее время", "н.в."
+                            )
+                            if language == "ru"
+                            else plain_text(date, language)
+                        ),
+                        styles["date"],
+                    ),
                 ]],
                 colWidths=[None, 40 * mm],
             )
