@@ -569,7 +569,7 @@ def build_pdf(
         rightMargin=14 * mm,
         topMargin=12 * mm,
         bottomMargin=10 * mm,
-        title=f"{name} — CV",
+        title=f"{name} - CV",
         author=name,
     )
     document.build(
